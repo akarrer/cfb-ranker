@@ -1,142 +1,142 @@
 rank,team,conference,division,rating,base_rating,sos,talent_score,experience_score,pff_score,nil_value,nil_baseline
 1,Georgia,SEC,FBS,101.18,94.33,5.41,99.0,68.4,,30.4,30.4
-2,Iowa,Big Ten,FBS,95.63,80.84,24.13,86.5,50.0,,,26.5
-3,USC,Big Ten,FBS,92.3,88.6,6.86,94.7,54.8,,35.2,35.2
-4,Utah,Big 12,FBS,91.37,88.21,6.62,90.2,77.2,,,20.0
-5,Washington,Big Ten,FBS,91.28,83.91,14.27,88.4,59.3,,,26.3
-6,Tennessee,SEC,FBS,90.8,87.1,8.03,93.8,50.5,,31.0,31.0
+2,Iowa,Big Ten,FBS,97.2,80.84,25.7,86.5,50.0,,,26.5
+3,Utah,Big 12,FBS,93.75,88.21,9.0,90.2,77.2,,,20.0
+4,USC,Big Ten,FBS,92.3,88.6,6.86,94.7,54.8,,35.2,35.2
+5,Texas,SEC,FBS,91.04,94.45,-4.93,98.6,71.8,,49.3,49.3
+6,Washington,Big Ten,FBS,90.62,83.91,13.6,88.4,59.3,,,26.3
 7,Wake Forest,ACC,FBS,89.75,81.44,17.19,88.3,43.8,,,21.8
 8,Notre Dame,Independent,FBS,89.54,92.44,-2.83,99.0,56.6,,34.9,34.9
-9,Indiana,Big Ten,FBS,89.39,90.64,0.28,97.5,52.9,,33.1,33.1
-10,Texas,SEC,FBS,89.13,94.45,-6.85,98.6,71.8,,49.3,49.3
-11,Oregon,Big Ten,FBS,87.02,93.19,-6.69,98.4,64.7,,42.2,42.2
-12,Oklahoma,SEC,FBS,87.0,89.47,-0.02,92.8,71.3,,30.6,30.6
-13,Ohio State,Big Ten,FBS,85.4,96.42,-14.13,100.0,76.8,,38.5,38.5
-14,Texas Tech,Big 12,FBS,84.73,92.44,-7.63,95.9,73.6,,35.0,35.0
-15,Auburn,SEC,FBS,84.23,84.27,6.56,89.9,53.1,,29.0,29.0
-16,BYU,Big 12,FBS,83.79,90.46,-5.01,92.0,82.1,,,23.1
-17,Wisconsin,Big Ten,FBS,83.36,78.79,15.55,82.6,57.7,,,27.3
-18,LSU,SEC,FBS,83.29,89.54,-3.85,96.9,48.9,,40.7,40.7
-19,Alabama,SEC,FBS,82.91,87.33,-0.25,95.3,43.3,,32.1,32.1
-20,Miami,ACC,FBS,81.49,91.31,-8.85,98.2,53.7,,38.5,38.5
-21,Nebraska,Big Ten,FBS,80.33,85.53,0.4,89.0,66.6,,,28.7
-22,Arizona,Big 12,FBS,79.39,86.42,-2.15,88.1,77.0,,,23.0
-23,Ole Miss,SEC,FBS,78.87,92.42,-13.46,96.9,67.8,,35.1,35.1
-24,Penn State,Big Ten,FBS,78.53,81.87,5.18,88.7,44.4,,26.6,26.6
-25,Northwestern,Big Ten,FBS,78.36,87.61,-5.3,87.3,89.2,,,22.9
-26,UCLA,Big Ten,FBS,77.81,87.0,-4.77,88.9,76.4,,,26.0
-27,Missouri,SEC,FBS,77.65,87.07,-5.05,91.7,61.5,,27.3,27.3
-28,Florida,SEC,FBS,77.51,87.08,-5.22,90.5,68.6,,28.1,28.1
-29,Boise State,Pac-12,FBS,76.47,84.0,-0.71,86.2,72.2,,,
-30,Oklahoma State,Big 12,FBS,75.49,82.9,0.29,88.9,50.1,,,24.0
-31,Georgia Southern,Sun Belt,FBS,75.15,73.28,17.26,77.3,50.9,,,
-32,Oregon State,Pac-12,FBS,74.92,82.35,0.7,83.6,75.6,,,
-33,Louisville,ACC,FBS,74.72,85.2,-4.62,89.3,62.5,,,24.7
-34,Kentucky,SEC,FBS,74.42,82.29,0.32,88.7,46.8,,24.4,24.4
-35,Houston,Big 12,FBS,74.13,88.62,-11.36,90.1,80.3,,27.0,27.0
-36,Illinois,Big Ten,FBS,73.64,80.0,3.66,85.0,52.5,,,15.7
+9,Oregon,Big Ten,FBS,88.87,93.19,-4.84,98.4,64.7,,42.2,42.2
+10,Tennessee,SEC,FBS,88.36,87.1,5.6,93.8,50.5,,31.0,31.0
+11,BYU,Big 12,FBS,87.78,90.46,-1.03,92.0,82.1,,,23.1
+12,Auburn,SEC,FBS,87.53,84.27,9.86,89.9,53.1,,29.0,29.0
+13,Oklahoma,SEC,FBS,87.0,89.47,-0.02,92.8,71.3,,30.6,30.6
+14,Ohio State,Big Ten,FBS,85.4,96.42,-14.13,100.0,76.8,,38.5,38.5
+15,Indiana,Big Ten,FBS,84.23,90.64,-4.89,97.5,52.9,,33.1,33.1
+16,Wisconsin,Big Ten,FBS,83.36,78.79,15.55,82.6,57.7,,,27.3
+17,LSU,SEC,FBS,83.29,89.54,-3.85,96.9,48.9,,40.7,40.7
+18,Alabama,SEC,FBS,82.44,87.33,-0.73,95.3,43.3,,32.1,32.1
+19,Texas Tech,Big 12,FBS,81.26,92.44,-11.1,95.9,73.6,,35.0,35.0
+20,Miami,ACC,FBS,80.94,91.31,-9.4,98.2,53.7,,38.5,38.5
+21,Penn State,Big Ten,FBS,80.43,81.87,7.09,88.7,44.4,,26.6,26.6
+22,Nebraska,Big Ten,FBS,80.33,85.53,0.4,89.0,66.6,,,28.7
+23,Arizona,Big 12,FBS,79.89,86.42,-1.64,88.1,77.0,,,23.0
+24,Northwestern,Big Ten,FBS,79.78,87.61,-3.89,87.3,89.2,,,22.9
+25,Oklahoma State,Big 12,FBS,79.77,82.9,4.57,88.9,50.1,,,24.0
+26,Ole Miss,SEC,FBS,78.87,92.42,-13.46,96.9,67.8,,35.1,35.1
+27,UCLA,Big Ten,FBS,77.81,87.0,-4.77,88.9,76.4,,,26.0
+28,Missouri,SEC,FBS,77.65,87.07,-5.05,91.7,61.5,,27.3,27.3
+29,Florida,SEC,FBS,77.51,87.08,-5.22,90.5,68.6,,28.1,28.1
+30,Illinois,Big Ten,FBS,77.04,80.0,7.06,85.0,52.5,,,15.7
+31,Georgia Southern,Sun Belt,FBS,76.96,73.28,19.08,77.3,50.9,,,
+32,Stanford,ACC,FBS,75.07,75.38,13.41,78.9,56.3,,,27.6
+33,New Mexico,Mountain West,FBS,74.5,77.57,8.89,78.8,70.9,,,
+34,South Dakota State,MVFC,FCS,74.34,63.82,12.69,63.8,,,,
+35,Boise State,Pac-12,FBS,74.28,84.0,-2.9,86.2,72.2,,,
+36,Texas State,Pac-12,FBS,74.13,80.69,2.91,81.3,77.3,,,
 37,Michigan,Big Ten,FBS,73.5,87.99,-10.86,90.9,72.3,,31.3,31.3
 38,Michigan State,Big Ten,FBS,73.19,79.44,4.21,83.4,57.9,,,25.0
-39,New Mexico,Mountain West,FBS,73.07,77.57,7.46,78.8,70.9,,,
-40,Clemson,ACC,FBS,72.98,83.76,-3.77,88.0,60.7,,26.3,26.3
-41,Virginia,ACC,FBS,72.69,85.35,-6.91,88.7,66.7,,,26.8
-42,Minnesota,Big Ten,FBS,72.69,84.77,-5.87,87.2,71.5,,,24.5
-43,Texas A&M,SEC,FBS,71.83,90.68,-17.36,93.5,75.2,,33.0,33.0
-44,South Dakota State,MVFC,FCS,71.71,63.82,10.05,63.8,,,,
-45,Texas State,Pac-12,FBS,71.31,80.69,0.09,81.3,77.3,,,
-46,Arkansas,SEC,FBS,70.46,79.1,2.1,84.6,48.8,,24.0,24.0
-47,UTSA,The American,FBS,70.45,80.55,-0.53,80.7,79.8,,,
-48,South Carolina,SEC,FBS,70.38,86.38,-11.07,88.8,72.8,,,28.6
-49,Maryland,Big Ten,FBS,70.37,80.79,-1.04,84.6,59.7,,,22.7
-50,Colorado,Big 12,FBS,70.27,81.27,-2.0,86.0,55.2,,,25.1
-51,Toledo,MAC,FBS,70.13,79.05,1.86,79.3,77.7,,,
-52,Stanford,ACC,FBS,70.05,75.38,8.38,78.9,56.3,,,27.6
-53,Baylor,Big 12,FBS,69.09,83.14,-6.54,84.4,76.1,,,22.6
-54,FAU,The American,FBS,68.83,81.35,-3.57,81.1,82.7,,,
-55,North Carolina,ACC,FBS,68.46,78.18,1.75,83.5,48.9,,,22.2
-56,Utah State,Pac-12,FBS,68.16,78.83,0.29,78.2,82.1,,,
-57,TCU,Big 12,FBS,68.07,77.83,2.0,83.4,47.0,,,23.7
-58,Vanderbilt,SEC,FBS,67.78,83.12,-7.81,85.8,68.3,,25.5,25.5
-59,Kansas,Big 12,FBS,67.72,76.66,3.75,81.9,48.0,,,26.0
-60,Iowa State,Big 12,FBS,67.69,74.7,7.24,79.8,46.6,,,21.1
-61,Duke,ACC,FBS,67.25,77.38,1.98,82.1,51.3,,,26.7
+39,Houston,Big 12,FBS,71.92,88.62,-13.57,90.1,80.3,,27.0,27.0
+40,Texas A&M,SEC,FBS,71.83,90.68,-17.36,93.5,75.2,,33.0,33.0
+41,Kentucky,SEC,FBS,71.75,82.29,-2.35,88.7,46.8,,24.4,24.4
+42,UNLV,Mountain West,FBS,71.57,77.0,6.98,80.9,55.4,,,
+43,UCF,Big 12,FBS,70.97,81.37,-1.46,85.1,60.9,,,21.5
+44,Louisville,ACC,FBS,70.92,85.2,-8.42,89.3,62.5,,,24.7
+45,Connecticut,Independent,FBS,70.83,63.15,31.17,74.6,0.0,,,
+46,Virginia,ACC,FBS,70.6,85.35,-9.01,88.7,66.7,,,26.8
+47,Arkansas,SEC,FBS,70.46,79.1,2.1,84.6,48.8,,24.0,24.0
+48,Maryland,Big Ten,FBS,70.37,80.79,-1.04,84.6,59.7,,,22.7
+49,Colorado,Big 12,FBS,70.27,81.27,-2.0,86.0,55.2,,,25.1
+50,South Carolina,SEC,FBS,69.93,86.38,-11.53,88.8,72.8,,,28.6
+51,Air Force,Mountain West,FBS,69.64,79.47,0.61,79.5,79.1,,,
+52,Baylor,Big 12,FBS,69.09,83.14,-6.54,84.4,76.1,,,22.6
+53,Oregon State,Pac-12,FBS,68.62,82.35,-5.6,83.6,75.6,,,
+54,Utah State,Pac-12,FBS,68.16,78.83,0.29,78.2,82.1,,,
+55,TCU,Big 12,FBS,68.07,77.83,2.0,83.4,47.0,,,23.7
+56,Clemson,ACC,FBS,67.85,83.76,-8.91,88.0,60.7,,26.3,26.3
+57,Vanderbilt,SEC,FBS,67.78,83.12,-7.81,85.8,68.3,,25.5,25.5
+58,Kansas,Big 12,FBS,67.72,76.66,3.75,81.9,48.0,,,26.0
+59,Iowa State,Big 12,FBS,67.69,74.7,7.24,79.8,46.6,,,21.1
+60,Toledo,MAC,FBS,67.6,79.05,-0.68,79.3,77.7,,,
+61,Arizona State,Big 12,FBS,67.28,79.9,-2.51,86.1,45.6,,,24.1
 62,SMU,ACC,FBS,67.2,86.72,-14.87,90.0,68.4,,,24.2
-63,UNLV,Mountain West,FBS,67.05,77.0,2.46,80.9,55.4,,,
-64,Arizona State,Big 12,FBS,66.7,79.9,-3.1,86.1,45.6,,,24.1
-65,San Diego State,Pac-12,FBS,66.07,83.36,-9.97,80.3,100.0,,,
-66,Washington State,Pac-12,FBS,65.89,77.43,0.53,76.5,82.5,,,
-67,Cincinnati,Big 12,FBS,65.62,79.33,-3.16,84.1,53.3,,,22.1
-68,Tulsa,The American,FBS,65.47,78.53,-1.86,79.6,72.9,,,
-69,Jacksonville State,Conference USA,FBS,65.27,74.22,5.7,77.0,58.9,,,
-70,Miami (Ohio),MAC,FBS,65.16,74.57,4.95,77.1,60.6,,,
-71,Rutgers,Big Ten,FBS,65.13,80.44,-5.65,81.5,74.9,,,25.1
-72,UCF,Big 12,FBS,64.42,81.37,-8.01,85.1,60.9,,,21.5
-73,North Dakota State,Mountain West,FBS,64.27,72.35,8.06,78.8,36.8,,,
-74,Connecticut,Independent,FBS,63.99,63.15,24.32,74.6,0.0,,,
-75,Buffalo,MAC,FBS,63.72,67.81,15.67,73.7,35.6,,,
-76,Liberty,Conference USA,FBS,62.97,77.03,-1.66,78.9,66.6,,,
-77,Air Force,Mountain West,FBS,62.87,79.47,-6.16,79.5,79.1,,,
-78,Boston College,ACC,FBS,62.81,74.82,2.15,80.5,43.8,,,23.7
-79,South Dakota,MVFC,FCS,62.02,50.71,8.02,50.7,,,,
-80,Georgia Tech,ACC,FBS,61.61,77.05,-3.06,82.1,49.2,,,23.6
-81,Purdue,Big Ten,FBS,61.61,78.21,-5.16,79.9,69.0,,,23.8
-82,North Texas,The American,FBS,61.17,75.51,-0.73,80.5,48.2,,,
+63,Montana State,Big Sky,FCS,66.48,66.73,3.13,66.7,,,,
+64,Tulsa,The American,FBS,66.43,78.53,-0.89,79.6,72.9,,,
+65,Duke,ACC,FBS,66.36,77.38,1.09,82.1,51.3,,,26.7
+66,Miami (Ohio),MAC,FBS,66.33,74.57,6.12,77.1,60.6,,,
+67,Washington State,Pac-12,FBS,65.89,77.43,0.53,76.5,82.5,,,
+68,Cincinnati,Big 12,FBS,65.88,79.33,-2.9,84.1,53.3,,,22.1
+69,Fresno State,Pac-12,FBS,65.25,76.51,1.56,78.7,64.7,,,
+70,Rutgers,Big Ten,FBS,65.13,80.44,-5.65,81.5,74.9,,,25.1
+71,North Texas,The American,FBS,64.9,75.51,3.0,80.5,48.2,,,
+72,Minnesota,Big Ten,FBS,64.7,84.77,-13.87,87.2,71.5,,,24.5
+73,North Carolina,ACC,FBS,64.35,78.18,-2.36,83.5,48.9,,,22.2
+74,North Dakota State,Mountain West,FBS,64.27,72.35,8.06,78.8,36.8,,,
+75,Louisiana,Sun Belt,FBS,63.92,77.75,-2.01,77.6,78.5,,,
+76,Army,The American,FBS,62.83,80.87,-8.71,78.3,94.9,,,
+77,Boston College,ACC,FBS,62.81,74.82,2.15,80.5,43.8,,,23.7
+78,UTSA,The American,FBS,62.27,80.55,-8.71,80.7,79.8,,,
+79,Georgia Tech,ACC,FBS,61.61,77.05,-3.06,82.1,49.2,,,23.6
+80,Purdue,Big Ten,FBS,61.61,78.21,-5.16,79.9,69.0,,,23.8
+81,South Dakota,MVFC,FCS,61.55,50.71,7.55,50.7,,,,
+82,Liberty,Conference USA,FBS,61.07,77.03,-3.56,78.9,66.6,,,
 83,West Virginia,Big 12,FBS,61.03,77.71,-4.83,82.9,49.2,,,22.0
-84,Fresno State,Pac-12,FBS,60.96,76.51,-2.74,78.7,64.7,,,
-85,Syracuse,ACC,FBS,60.74,78.44,-6.43,82.3,57.1,,,21.3
-86,Montana State,Big Sky,FCS,60.61,66.73,-2.75,66.7,,,,
+84,Syracuse,ACC,FBS,60.74,78.44,-6.43,82.3,57.1,,,21.3
+85,San Diego State,Pac-12,FBS,60.61,83.36,-15.43,80.3,100.0,,,
+86,FAU,The American,FBS,60.59,81.35,-11.82,81.1,82.7,,,
 87,Louisiana Tech,Sun Belt,FBS,60.57,74.91,-0.25,75.5,71.7,,,
-88,Navy,The American,FBS,59.97,73.64,1.44,78.1,48.9,,,
+88,Jacksonville State,Conference USA,FBS,59.96,74.22,0.38,77.0,58.9,,,
 89,Mississippi State,SEC,FBS,59.96,83.21,-15.8,88.1,56.6,,,24.8
-90,Louisiana,Sun Belt,FBS,59.9,77.75,-6.03,77.6,78.5,,,
-91,Western Michigan,MAC,FBS,59.49,82.18,-14.41,80.5,91.3,,,
-92,Florida State,ACC,FBS,59.37,82.91,-15.84,87.5,57.6,,,25.0
-93,Tarleton State,UAC,FCS,58.97,60.89,-0.97,60.9,,,,
-94,NC State,ACC,FBS,58.84,79.95,-11.05,83.4,61.2,,,23.2
-95,Youngstown State,MVFC,FCS,57.87,55.08,1.32,55.1,,,,
-96,Kennesaw State,Conference USA,FBS,57.83,72.57,1.21,76.5,51.1,,,
-97,Central Michigan,MAC,FBS,57.44,72.08,1.71,73.0,67.1,,,
-98,Stephen F. Austin,Southland,FCS,57.11,49.25,3.97,49.2,,,,
-99,Mercer,Southern,FCS,57.05,37.6,10.72,37.6,,,,
-100,James Madison,Sun Belt,FBS,57.03,75.39,-4.65,81.3,42.8,,,
-101,Virginia Tech,ACC,FBS,56.94,83.12,-18.66,87.5,59.1,,,24.4
-102,Cal,ACC,FBS,56.84,81.8,-16.37,87.0,53.3,,,26.0
-103,USF,The American,FBS,56.56,80.23,-13.83,80.4,79.0,,,
-104,Wyoming,Mountain West,FBS,56.42,71.62,1.51,74.9,53.4,,,
-105,Kansas State,Big 12,FBS,56.2,84.99,-22.76,86.7,75.7,,,21.1
-106,Army,The American,FBS,56.14,80.87,-15.41,78.3,94.9,,,
-107,Ohio,MAC,FBS,56.12,76.68,-7.89,78.2,68.6,,,
-108,South Alabama,Sun Belt,FBS,55.86,73.51,-2.45,73.7,72.3,,,
-109,Nevada,Mountain West,FBS,55.62,72.69,-1.2,74.5,62.8,,,
-110,Weber State,Big Sky,FCS,55.17,8.98,25.57,9.0,,,,
-111,East Carolina,The American,FBS,54.58,73.62,-3.91,77.0,55.2,,,
-112,UAB,The American,FBS,53.6,75.99,-9.17,75.4,79.5,,,
-113,Northern Arizona,Big Sky,FCS,53.36,31.77,10.43,31.8,,,,
-114,Memphis,The American,FBS,53.29,78.46,-13.91,83.0,53.3,,,
-115,Tulane,The American,FBS,52.57,74.64,-7.77,79.0,50.6,,,
-116,Pittsburgh,ACC,FBS,52.34,82.98,-23.0,87.0,61.1,,,23.7
-117,Middle Tennessee State,Conference USA,FBS,52.24,70.35,-0.36,72.8,57.0,,,
-118,Colorado State,Pac-12,FBS,52.14,74.7,-8.3,77.7,58.0,,,
-119,Hawaii,Mountain West,FBS,51.82,74.98,-9.13,76.3,68.0,,,
-120,North Dakota,MVFC,FCS,51.3,53.62,-4.39,53.6,,,,
-121,Delaware,Conference USA,FBS,50.71,79.02,-17.49,77.3,88.7,,,
-122,San Jose State,Mountain West,FBS,50.46,68.99,0.3,71.8,53.3,,,
-123,Marshall,Sun Belt,FBS,50.33,77.61,-15.34,76.0,86.6,,,
-124,Austin Peay,UAC,FCS,50.15,43.42,0.42,43.4,,,,
-125,Eastern Michigan,MAC,FBS,49.58,77.06,-15.11,74.1,93.2,,,
-126,Southern Miss,Sun Belt,FBS,49.38,76.37,-14.07,74.6,86.3,,,
-127,Southern Illinois,MVFC,FCS,48.43,44.88,-2.16,44.9,,,,
-128,Lamar,Southland,FCS,48.32,39.05,1.15,39.0,,,,
-129,Appalachian State,Sun Belt,FBS,48.07,74.29,-11.63,77.1,58.8,,,
-130,UMass,MAC,FBS,48.05,72.27,-8.02,75.1,57.0,,,
-131,Western Kentucky,Conference USA,FBS,47.98,75.98,-14.76,74.1,86.3,,,
-132,Idaho State,Big Sky,FCS,47.91,11.6,16.77,11.6,,,,
-133,Western Illinois,Big South-OVC,FCS,47.38,4.97,20.12,5.0,,,,
-134,Montana,Big Sky,FCS,47.23,65.26,-15.27,65.3,,,,
-135,Incarnate Word,Southland,FCS,47.2,29.59,5.55,29.6,,,,
-136,Tennessee Tech,Southern,FCS,47.08,47.79,-5.21,47.8,,,,
-137,Arkansas State,Sun Belt,FBS,47.01,75.28,-14.48,77.6,62.7,,,
-138,FIU,Conference USA,FBS,46.86,70.55,-6.12,75.0,45.9,,,
+90,James Madison,Sun Belt,FBS,59.67,75.39,-2.01,81.3,42.8,,,
+91,Florida State,ACC,FBS,59.37,82.91,-15.84,87.5,57.6,,,25.0
+92,Buffalo,MAC,FBS,58.84,67.81,10.79,73.7,35.6,,,
+93,NC State,ACC,FBS,58.84,79.95,-11.05,83.4,61.2,,,23.2
+94,Wyoming,Mountain West,FBS,58.5,71.62,3.6,74.9,53.4,,,
+95,Youngstown State,MVFC,FCS,57.93,55.08,1.38,55.1,,,,
+96,Stephen F. Austin,Southland,FCS,57.52,49.25,4.38,49.2,,,,
+97,Cal,ACC,FBS,56.84,81.8,-16.37,87.0,53.3,,,26.0
+98,USF,The American,FBS,56.56,80.23,-13.83,80.4,79.0,,,
+99,Kennesaw State,Conference USA,FBS,56.28,72.57,-0.34,76.5,51.1,,,
+100,Western Michigan,MAC,FBS,56.27,82.18,-17.63,80.5,91.3,,,
+101,Kansas State,Big 12,FBS,56.2,84.99,-22.76,86.7,75.7,,,21.1
+102,Marshall,Sun Belt,FBS,56.12,77.61,-9.55,76.0,86.6,,,
+103,Ohio,MAC,FBS,56.12,76.68,-7.89,78.2,68.6,,,
+104,Nevada,Mountain West,FBS,55.62,72.69,-1.2,74.5,62.8,,,
+105,Navy,The American,FBS,55.47,73.64,-3.06,78.1,48.9,,,
+106,Tarleton State,UAC,FCS,55.36,60.89,-4.59,60.9,,,,
+107,Weber State,Big Sky,FCS,55.17,8.98,25.57,9.0,,,,
+108,East Carolina,The American,FBS,54.78,73.62,-3.72,77.0,55.2,,,
+109,Appalachian State,Sun Belt,FBS,54.56,74.29,-5.14,77.1,58.8,,,
+110,UAB,The American,FBS,53.6,75.99,-9.17,75.4,79.5,,,
+111,Memphis,The American,FBS,53.29,78.46,-13.91,83.0,53.3,,,
+112,Virginia Tech,ACC,FBS,52.67,83.12,-22.93,87.5,59.1,,,24.4
+113,Northern Arizona,Big Sky,FCS,52.6,31.77,9.68,31.8,,,,
+114,Mercer,Southern,FCS,52.31,37.6,5.98,37.6,,,,
+115,Colorado State,Pac-12,FBS,52.14,74.7,-8.3,77.7,58.0,,,
+116,Hawaii,Mountain West,FBS,51.82,74.98,-9.13,76.3,68.0,,,
+117,North Dakota,MVFC,FCS,51.3,53.62,-4.39,53.6,,,,
+118,South Alabama,Sun Belt,FBS,50.85,73.51,-7.46,73.7,72.3,,,
+119,San Jose State,Mountain West,FBS,50.46,68.99,0.3,71.8,53.3,,,
+120,Central Michigan,MAC,FBS,50.26,72.08,-5.47,73.0,67.1,,,
+121,Tulane,The American,FBS,49.7,74.64,-10.64,79.0,50.6,,,
+122,Eastern Michigan,MAC,FBS,49.58,77.06,-15.11,74.1,93.2,,,
+123,Southern Miss,Sun Belt,FBS,49.38,76.37,-14.07,74.6,86.3,,,
+124,Delaware,Conference USA,FBS,49.24,79.02,-18.97,77.3,88.7,,,
+125,Pittsburgh,ACC,FBS,48.97,82.98,-26.37,87.0,61.1,,,23.7
+126,Southern Illinois,MVFC,FCS,48.43,44.88,-2.16,44.9,,,,
+127,Lamar,Southland,FCS,48.32,39.05,1.15,39.0,,,,
+128,Prairie View A&M,SWAC,FCS,48.11,13.42,15.91,13.4,,,,
+129,UMass,MAC,FBS,48.05,72.27,-8.02,75.1,57.0,,,
+130,Western Kentucky,Conference USA,FBS,47.98,75.98,-14.76,74.1,86.3,,,
+131,Idaho State,Big Sky,FCS,47.91,11.6,16.77,11.6,,,,
+132,Western Illinois,Big South-OVC,FCS,47.38,4.97,20.12,5.0,,,,
+133,Montana,Big Sky,FCS,47.23,65.26,-15.27,65.3,,,,
+134,Incarnate Word,Southland,FCS,47.2,29.59,5.55,29.6,,,,
+135,Tennessee Tech,Southern,FCS,47.08,47.79,-5.21,47.8,,,,
+136,Arkansas State,Sun Belt,FBS,47.01,75.28,-14.48,77.6,62.7,,,
+137,FIU,Conference USA,FBS,46.86,70.55,-6.12,75.0,45.9,,,
+138,Austin Peay,UAC,FCS,46.83,43.42,-2.9,43.4,,,,
 139,Akron,MAC,FBS,46.76,75.33,-14.82,73.9,83.3,,,
 140,Murray State,MVFC,FCS,46.68,12.93,14.76,12.9,,,,
 141,Missouri State,Conference USA,FBS,46.12,72.92,-11.11,75.4,59.0,,,
@@ -144,11 +144,11 @@ rank,team,conference,division,rating,base_rating,sos,talent_score,experience_sco
 143,Georgia State,Sun Belt,FBS,45.88,73.67,-12.72,75.8,61.8,,,
 144,Illinois State,MVFC,FCS,45.69,62.36,-15.11,62.4,,,,
 145,Temple,The American,FBS,45.16,76.21,-17.99,78.6,62.9,,,
-146,Prairie View A&M,SWAC,FCS,45.08,13.42,12.88,13.4,,,,
-147,Charlotte,The American,FBS,44.95,69.81,-6.69,71.7,59.2,,,
-148,Sacramento State,MAC,FBS,44.78,72.79,-12.23,73.0,71.7,,,
-149,Ball State,MAC,FBS,44.72,68.85,-5.2,73.1,45.4,,,
-150,UC Davis,Big Sky,FCS,44.68,59.45,-14.42,59.5,,,,
+146,Charlotte,The American,FBS,44.95,69.81,-6.69,71.7,59.2,,,
+147,Sacramento State,MAC,FBS,44.78,72.79,-12.23,73.0,71.7,,,
+148,Ball State,MAC,FBS,44.72,68.85,-5.2,73.1,45.4,,,
+149,UC Davis,Big Sky,FCS,44.68,59.45,-14.42,59.5,,,,
+150,Middle Tennessee State,Conference USA,FBS,44.52,70.35,-8.09,72.8,57.0,,,
 151,Northern Illinois,Mountain West,FBS,44.23,68.36,-4.81,70.5,56.8,,,
 152,Bowling Green,MAC,FBS,44.05,66.97,-2.47,72.6,36.2,,,
 153,Southern Utah,Big Sky,FCS,44.01,23.24,6.07,23.2,,,,
@@ -159,30 +159,30 @@ rank,team,conference,division,rating,base_rating,sos,talent_score,experience_sco
 158,Duquesne,NEC,FCS,41.06,18.18,6.08,18.2,,,,
 159,Old Dominion,Sun Belt,FBS,40.81,70.46,-12.0,75.3,43.9,,,
 160,Idaho,Big Sky,FCS,40.67,23.71,2.46,23.7,,,,
-161,South Carolina State,MEAC,FCS,40.46,33.23,-3.32,33.2,,,,
-162,Western Carolina,Southern,FCS,40.46,4.56,13.44,4.6,,,,
-163,New Mexico State,Conference USA,FBS,40.42,72.93,-16.85,74.6,63.8,,,
-164,Kent State,MAC,FBS,40.41,70.04,-11.66,70.8,65.6,,,
-165,Troy,Sun Belt,FBS,39.95,74.16,-19.52,75.7,65.8,,,
-166,UL Monroe,Sun Belt,FBS,39.68,70.33,-12.9,70.6,68.6,,,
-167,UTEP,Mountain West,FBS,39.63,67.57,-7.99,71.7,44.7,,,
-168,Northern Iowa,MVFC,FCS,39.51,29.59,-2.14,29.6,,,,
-169,Chattanooga,Southern,FCS,39.43,9.75,9.38,9.7,,,,
-170,North Alabama,UAC,FCS,39.19,8.12,10.09,8.1,,,,
-171,Central Arkansas,UAC,FCS,38.63,10.38,8.21,10.4,,,,
-172,San Diego,Pioneer,FCS,38.63,4.9,11.41,4.9,,,,
-173,UT Rio Grande Valley,Southland,FCS,38.52,27.4,-1.85,27.4,,,,
-174,Bryant,CAA,FCS,38.39,8.15,9.28,8.1,,,,
-175,St. Thomas (MN),Pioneer,FCS,38.39,27.4,-1.98,27.4,,,,
-176,Dayton,Pioneer,FCS,38.1,21.97,0.91,22.0,,,,
-177,East Tennessee State,Southern,FCS,37.84,15.89,4.2,15.9,,,,
-178,Harvard,Ivy,FCS,37.81,16.87,3.59,16.9,,,,
-179,Abilene Christian,UAC,FCS,37.7,46.34,-13.74,46.3,,,,
-180,McNeese,Southland,FCS,37.48,11.0,6.7,11.0,,,,
-181,Holy Cross,Patriot,FCS,37.32,17.12,2.96,17.1,,,,
-182,Yale,Ivy,FCS,36.91,41.97,-11.97,42.0,,,,
-183,Alabama A&M,SWAC,FCS,36.83,8.34,7.6,8.3,,,,
-184,Villanova,Patriot,FCS,36.77,56.52,-20.62,56.5,,,,
+161,Western Carolina,Southern,FCS,40.46,4.56,13.44,4.6,,,,
+162,New Mexico State,Conference USA,FBS,40.42,72.93,-16.85,74.6,63.8,,,
+163,Kent State,MAC,FBS,40.41,70.04,-11.66,70.8,65.6,,,
+164,Troy,Sun Belt,FBS,39.95,74.16,-19.52,75.7,65.8,,,
+165,UL Monroe,Sun Belt,FBS,39.68,70.33,-12.9,70.6,68.6,,,
+166,UTEP,Mountain West,FBS,39.63,67.57,-7.99,71.7,44.7,,,
+167,Northern Iowa,MVFC,FCS,39.51,29.59,-2.14,29.6,,,,
+168,Chattanooga,Southern,FCS,39.43,9.75,9.38,9.7,,,,
+169,North Alabama,UAC,FCS,39.19,8.12,10.09,8.1,,,,
+170,Central Arkansas,UAC,FCS,38.63,10.38,8.21,10.4,,,,
+171,San Diego,Pioneer,FCS,38.63,4.9,11.41,4.9,,,,
+172,UT Rio Grande Valley,Southland,FCS,38.52,27.4,-1.85,27.4,,,,
+173,Bryant,CAA,FCS,38.39,8.15,9.28,8.1,,,,
+174,St. Thomas (MN),Pioneer,FCS,38.39,27.4,-1.98,27.4,,,,
+175,Dayton,Pioneer,FCS,38.1,21.97,0.91,22.0,,,,
+176,East Tennessee State,Southern,FCS,37.84,15.89,4.2,15.9,,,,
+177,Harvard,Ivy,FCS,37.81,16.87,3.59,16.9,,,,
+178,Abilene Christian,UAC,FCS,37.7,46.34,-13.74,46.3,,,,
+179,McNeese,Southland,FCS,37.48,11.0,6.7,11.0,,,,
+180,Holy Cross,Patriot,FCS,37.32,17.12,2.96,17.1,,,,
+181,Yale,Ivy,FCS,36.91,41.97,-11.97,42.0,,,,
+182,Alabama A&M,SWAC,FCS,36.83,8.34,7.6,8.3,,,,
+183,Villanova,Patriot,FCS,36.77,56.52,-20.62,56.5,,,,
+184,South Carolina State,MEAC,FCS,36.69,33.23,-7.09,33.2,,,,
 185,Eastern Kentucky,UAC,FCS,36.66,7.03,8.19,7.0,,,,
 186,UAlbany,CAA,FCS,36.55,27.4,-3.82,27.4,,,,
 187,Long Island University,NEC,FCS,36.34,27.4,-4.03,27.4,,,,
