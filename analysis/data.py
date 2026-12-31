@@ -63,7 +63,7 @@ def _lines(eid: str) -> dict:
 
 
 def load_games(log=print) -> list[dict]:
-    """All games in the order the ranker applies results: FBS feed, then FCS-only games."""
+    """All games by kickoff (event id breaks ties), the same order the ranker applies results."""
     CACHE.mkdir(parents=True, exist_ok=True)
     plan = [(g, st, w) for st, weeks in ((2, range(1, 17)), (3, range(1, 6))) for g in (80, 81) for w in weeks]
     plan.sort(key=lambda p: (p[1], p[0]))
@@ -90,6 +90,8 @@ def load_games(log=print) -> list[dict]:
                 except (TypeError, ValueError):
                     g[s + "_score"] = None
             games.append(g)
+
+    games.sort(key=lambda g: (g["date"], g["id"]))
 
     def add_lines(g):
         f = CACHE / f"{g['id']}.json"

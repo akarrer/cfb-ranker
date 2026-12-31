@@ -113,6 +113,8 @@ def load_results_espn(year: int, cache_dir: Path, log=print) -> list[dict]:
 
     Returns [{date, home, away, home_score, away_score, neutral}] using ESPN school
     'location' names (run through match_results_to_ea to align with model names).
+    Sorted by kickoff: each result moves the ratings the next one is judged against,
+    and ESPN's feed order is not chronological and can change from day to day.
     Not cached (results change as games finish); ESPN needs a curl-style UA.
     """
     out = []
@@ -151,11 +153,13 @@ def load_results_espn(year: int, cache_dir: Path, log=print) -> list[dict]:
                     continue
                 seen.add(key)
                 out.append({
+                    "kickoff": (e.get("date") or "", str(e.get("id") or "")),
                     "date": (e.get("date") or "")[:10],
                     "home": home[0], "away": away[0],
                     "home_score": home[1], "away_score": away[1],
                     "neutral": bool(comp.get("neutralSite", False)),
                 })
+    out.sort(key=lambda g: g.pop("kickoff"))
     log(f"[espn] {len(out)} completed games for {year}")
     return out
 
