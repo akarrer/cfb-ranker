@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Season Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ground:#eceeec;--surface:#fff;--surface-2:#f5f7f5;--ink:#111614;--muted:#4f5e59;--faint:#6f7a75;--hair:#dde2df;--hair-2:#c2cac5;
+  --turf:#16794f;--turf-soft:#e2f0e8;--clay:#a8432a;--clay-soft:#f8e6df;--chalk:#7f580b;--chalk-soft:#f6eeda;--ctx:#87918c;--track:#e4e9e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#0d1210;--surface:#151b18;--surface-2:#111714;--ink:#e8ede9;--muted:#a5b1ab;--faint:#87938d;--hair:#232b27;--hair-2:#3a463f;
+  --turf:#45c28c;--turf-soft:#12261c;--clay:#e88c6e;--clay-soft:#2a1610;--chalk:#d7a84b;--chalk-soft:#251d10;--ctx:#7d8983;--track:#26302b}}
+:root[data-theme="dark"]{color-scheme:dark;--ground:#0d1210;--surface:#151b18;--surface-2:#111714;--ink:#e8ede9;--muted:#a5b1ab;--faint:#87938d;--hair:#232b27;--hair-2:#3a463f;
+  --turf:#45c28c;--turf-soft:#12261c;--clay:#e88c6e;--clay-soft:#2a1610;--chalk:#d7a84b;--chalk-soft:#251d10;--ctx:#7d8983;--track:#26302b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Source Sans 3",ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:32px max(4vw,16px) 72px}
+h1,h2,h3,.big,.fig b,.score b{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(38px,6vw,56px);line-height:1;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;margin:52px 0 6px;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sub,.lede{color:var(--muted);max-width:70ch}.sub{margin-top:10px}.lede{margin-bottom:16px}
+.num,td,th{font-variant-numeric:tabular-nums}
+.panel{background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:18px 20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.good{color:var(--turf)}.bad{color:var(--clay)}
+/* records */
+.recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;padding:0}
+.recs>div{padding:16px 20px;border-left:1px solid var(--hair)}.recs>div:first-child{border-left:0}
+.recs .k{font-size:14px;color:var(--muted)}.big{font-size:clamp(27px,3.6vw,40px);line-height:1.1;font-weight:700;white-space:nowrap}
+.recs .m{font-size:14px;color:var(--muted)}
+/* story lists */
+.story{list-style:none;margin:0;padding:0}.story li{padding:14px 0;border-top:1px solid var(--hair)}.story li:first-child{border-top:0;padding-top:4px}.story li:last-child{padding-bottom:0}
+.story .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.story p{color:var(--muted);margin-top:3px}
+.panel>h3.top{font-size:24px;padding-bottom:10px;border-bottom:3px solid var(--turf);margin-bottom:10px}.panel>h3.top.m{border-color:var(--clay)}
+.tag{flex:none;font-size:13px;color:var(--faint);white-space:nowrap}
+/* interval plot */
+.iv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:0 18px;align-items:center}
+.iv>div{padding:9px 0}.iv .l small{display:block;color:var(--faint);font-size:14px;line-height:1.35}
+.iv .plot{position:relative;height:44px;padding:0}
+.iv .plot i{position:absolute;display:block}.iv .mid{left:50%;top:0;bottom:0;width:1px;background:var(--hair-2)}
+.iv .rng{top:20px;height:4px;border-radius:2px;background:var(--ctx);opacity:.55}.iv .dot{top:15px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--surface)}
+.iv .sig .rng,.iv .sig .dot{background:var(--turf);opacity:1}
+.iv .v{text-align:right;white-space:nowrap}.iv .v small{color:var(--faint);font-size:14px;display:block;line-height:1.35}
+.iv .ax{position:relative;height:26px;padding:0;font-size:13px;color:var(--faint)}.iv .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* tables */
+table{border-collapse:collapse;width:100%}th{font-size:14px;font-weight:600;color:var(--faint);text-align:left;padding:6px 10px 8px 0;border-bottom:1px solid var(--hair-2);vertical-align:bottom}
+td{padding:8px 10px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:15px}tr:last-child td{border-bottom:0}
+.r{text-align:right}td.r:last-child,th.r:last-child{padding-right:0}td small{color:var(--faint);font-size:13.5px}.nw{white-space:nowrap}
+.scroll{overflow-x:auto}
+/* charts */
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin:6px 0 4px}.sw{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:4px}
+.chart{position:relative;height:270px}.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--ground);border-radius:6px;padding:7px 10px;font-size:14px;line-height:1.4;width:176px;opacity:0;transition:opacity .1s}
+.pair{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:3px 10px;align-items:center;font-size:15px}.pair+.pair{margin-top:12px}
+.pair .b{grid-row:span 2;line-height:1.25}.pair .b small{display:block;color:var(--faint);font-size:13px}
+.bar{height:12px;background:var(--track);border-radius:0 4px 4px 0}.bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.bar.m i{background:var(--turf)}
+.conf{display:grid;grid-template-columns:126px minmax(0,1fr) 52px;gap:7px 12px;align-items:center;font-size:15px}
+.dv{position:relative;height:16px}.dv i{position:absolute;top:0;height:100%;background:var(--turf);border-radius:4px}.dv s{position:absolute;top:-4px;bottom:-4px;left:50%;width:1px;background:var(--hair-2)}
+.dv u{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ctx);border:2px solid var(--surface)}
+/* games */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.gm{background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:13px 16px;display:flex;flex-direction:column}
+.gm .t{font-size:14px;color:var(--faint);line-height:1.35;margin-bottom:6px}.score{display:flex;justify-content:space-between;align-items:baseline;gap:10px;line-height:1.45}.score b{font-size:20px}.score small{color:var(--faint);font-size:13.5px}
+.score.lose{color:var(--muted)}.gm .f{margin-top:auto;padding-top:9px;font-size:15px;color:var(--muted)}.gm .f b{color:var(--ink)}
+.chip{display:inline-block;font-size:13.5px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.w{color:var(--turf);background:var(--turf-soft)}.chip.l{color:var(--clay);background:var(--clay-soft)}.chip.d{color:var(--chalk);background:var(--chalk-soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input[type=search]{flex:1 1 220px;max-width:320px;height:44px;font:16px "Source Sans 3",sans-serif;padding:0 12px;border:1px solid var(--hair-2);border-radius:6px;background:var(--surface);color:var(--ink)}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--hair-2);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}:focus-visible{outline:2px solid var(--turf);outline-offset:2px}
+ol.ch{margin:0;padding-left:22px}ol.ch li{padding:4px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair-2);color:var(--muted);font-size:15px;max-width:80ch}footer p+p{margin-top:8px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.recs{grid-template-columns:1fr 1fr}.recs>div:nth-child(3){border-left:0}.recs>div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .iv{grid-template-columns:minmax(0,1fr) 110px}.iv .l{padding-bottom:0}.iv .v{grid-column:2;padding-bottom:0}.iv .plot,.iv .ax{grid-column:1/-1;order:0}.iv .pad{display:none}}
+@media(max-width:560px){.panel{padding:15px 15px}.recs{padding:0}.recs>div{padding:13px 15px}.big{font-size:clamp(25px,7.6vw,32px)}h2{font-size:27px;margin-top:42px}.hide{display:none}
+  .conf{grid-template-columns:104px minmax(0,1fr) 44px;font-size:14px}.chart{height:230px}td,th{padding-right:8px}}
+</style></head><body><div class="wrap">
+<header><h1>2026 season report</h1><p class="sub" id="sub"></p></header>
+<div class="panel recs" id="recs"></div>
+
+<div class="two" style="margin-top:16px">
+  <section class="panel"><h3 class="top">Highlights</h3><ul class="story" id="hi"></ul></section>
+  <section class="panel"><h3 class="top m">Big misses</h3><ul class="story" id="lo"></ul></section>
+</div>
+
+<h2>Since yesterday</h2><p class="lede" id="freshl"></p><div class="games" id="fresh"></div>
+
+<h2 id="vh"></h2><p class="lede" id="vp"></p>
+<div class="panel"><h3>Were we ahead of Vegas? Six ways to check</h3>
+  <p class="lede" style="margin:4px 0 8px">The dot is how often it went our way; the bar is the range luck could explain. A bar crossing 50% isn't proof of anything.</p>
+  <div class="iv" id="iv"></div></div>
+<div class="two" style="margin-top:16px">
+  <section class="panel"><h3>Lines that moved to us after we published</h3><p class="lede" id="mvl" style="margin:4px 0 8px"></p><div class="scroll"><table id="moves"></table></div></section>
+  <section class="panel"><h3>Underdogs we picked to win, and they did</h3><p class="lede" style="margin:4px 0 8px">The biggest ones, by closing line.</p><div class="scroll"><table id="calls"></table></div></section>
+</div>
+<div class="two" style="margin-top:16px">
+  <section class="panel"><h3>Teams we read best</h3><p class="lede" style="margin:4px 0 8px">Our spread side in each team's games, for or against them. With 138 teams, one or two records this good can happen by luck.</p><div class="scroll"><table id="best"></table></div></section>
+  <section class="panel"><h3>Teams we read worst</h3><p class="lede" style="margin:4px 0 8px"><span id="wn"></span></p><div class="scroll"><table id="worst"></table></div></section>
+</div>
+
+<h2>Trends</h2>
+<div class="panel"><h3>Average miss per game, by week</h3>
+  <div class="legend"><span><i class="sw" style="background:var(--turf)"></i>Our model</span><span><i class="sw" style="background:var(--ctx)"></i>Closing line</span></div>
+  <div class="chart" id="wk"><svg role="img" aria-label="Average points missed per game each week, model and closing line"></svg><div class="tip"></div></div>
+  <p class="lede" style="margin:8px 0 0">FBS games, in points. Lower is better. <span id="wkn"></span></p></div>
+<div class="two" style="margin-top:16px">
+  <section class="panel"><h3>What we said vs. what happened</h3><div class="legend"><span><i class="sw" style="background:var(--ctx)"></i>Win odds we gave</span><span><i class="sw" style="background:var(--turf)"></i>How often the pick won</span></div><div id="cal" style="margin-top:10px"></div></section>
+  <section class="panel"><h3>Conferences vs. our projections</h3><div class="legend"><span><i class="sw" style="background:var(--turf);height:10px;vertical-align:0"></i>Points per game vs. our model</span><span><i class="sw" style="background:var(--ctx);width:10px;height:10px;border-radius:50%;vertical-align:0"></i>vs. the closing line</span></div>
+    <div class="conf" id="conf" style="margin-top:12px"></div><p class="lede" style="margin:12px 0 0">Non-conference FBS games. Right of center: the conference was better than expected.</p></section>
+</div>
+<div class="two" style="margin-top:16px">
+  <section class="panel"><h3 class="top">What the trends say</h3><ul class="story" id="less"></ul></section>
+  <section class="panel"><h3>Did any simple bet work?</h3><p class="lede" style="margin:4px 0 8px">Record against the closing number, all FBS games.</p><div class="scroll"><table id="mkt"></table></div></section>
+</div>
+
+<h2>Where teams stand</h2><p class="lede">FBS ratings with every result so far, next to where the model had them in preseason.</p>
+<div class="two">
+  <section class="panel"><h3>Top 25</h3><table id="top"></table></section>
+  <div><section class="panel"><h3>Biggest climbers</h3><table id="up"></table></section>
+  <section class="panel" style="margin-top:16px"><h3>Biggest fallers</h3><table id="down"></table></section>
+  <section class="panel" style="margin-top:16px"><h3>What I'd change before next season</h3><ol class="ch" id="chg" style="margin-top:8px"></ol></section></div>
+</div>
+
+<h2>What's next</h2><p class="lede" id="nextl"></p><div class="games" id="next"></div>
+
+<h2>Every FBS game</h2><p class="lede">The replay's pick for each game, made only from earlier results.</p>
+<div class="tools"><input type="search" id="q" placeholder="Find a team" aria-label="Find a team"><button data-f="all" aria-pressed="true">All</button><button data-f="dis" aria-pressed="false">Against the market</button><button data-f="miss" aria-pressed="false">Misses</button><button data-f="bowl" aria-pressed="false">Bowls</button></div>
+<div class="panel scroll"><table id="all"></table></div><p style="margin-top:10px"><button id="more" hidden>Show more</button></p>
+
+<footer><p><b>Two kinds of record.</b> "Published" means picks that went out on the Week 3–11 cards before kickoff. No cards went out for the first two weeks or after Week 11, so "replay" fills the gaps: today's model re-rates every team using only results from before each slate, then picks the games. The replay uses rosters from Oct 24 and settings chosen in October, so its early weeks have some hindsight.</p>
+<p>Lines are DraftKings' via ESPN. Win odds assume a 14-point spread of results around our margin. A model's output, not betting advice.</p></footer>
+</div>
+<script>{
+const D=__DATA__;
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/(\d)–(?=\d)/g,"$1\u2060–\u2060").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const R=x=>x.filter((v,i)=>i<2||v).join("\u2060–\u2060"),P=x=>Math.round(100*x[0]/Math.max(1,x[0]+x[1])),S=n=>n===0?"even":(n>0?"+":"−")+Math.abs(n),S1=n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(1);
+const SRC={card:"Published",report:"Published",replay:"Replay"},r=D.rec;
+$("sub").textContent=`Updated ${D.asof}. ${D.done?"Final edition: the national championship is in the books.":"Refreshed every night at 11 through the national championship on January 25."} ${r.n.toLocaleString("en-US")} Division I games graded.`;
+$("recs").innerHTML=[["Winners picked, FBS",R(r.fsu),`${P(r.fsu)}%. The market's favorite: ${P(r.fav)}%`],["Against the spread, FBS",R(r.ats),`${P(r.ats)}%. Break-even is 52.4%`],["Published cards",R(r.card_su),`winners, and ${R(r.card_ats)} against the spread`],["Bowls so far",R(r.bowl),`The market's favorite: ${R(r.bowl_fav)}`]].map(x=>`<div><div class="k">${x[0]}</div><div class="big">${x[1]}</div><div class="m">${x[2]}</div></div>`).join("");
+const st=(id,a,tag)=>$(id).innerHTML=a.map(x=>`<li><div class="h"><h3>${E(x.t)}</h3>${tag?`<span class="tag">${SRC[x.src]}</span>`:""}</div><p>${E(x.p)}</p></li>`).join("");
+st("hi",D.hi,1);st("lo",D.lo,1);st("less",D.lessons);
+$("wn").textContent=D.worst_note;
+$("chg").innerHTML=D.changes.map(x=>`<li>${E(x)}</li>`).join("");
+$("vh").textContent="Ahead of Vegas? "+D.verdict[0];$("vp").textContent=D.verdict[1];
+/* game cards */
+const line=g=>g.close==null?"no line":g.close===0?"pick 'em":`${E(g.close<0?g.h:g.a)} −${Math.abs(g.close)}`,rk=n=>n?`<small>#${n}</small> `:"";
+const card=(g,done)=>{const live=g.live,sc=done||live,aw=g.as_>g.hs;return `<div class="gm"><div class="t">${g.day}${live?" · in progress":""}<br>${E(g.note||"Regular season")}</div>
+<div class="score ${done&&!aw?"lose":""}"><span>${rk(g.ark)}${E(g.a)}</span>${sc?`<b>${g.as_}</b>`:""}</div><div class="score ${done&&aw?"lose":""}"><span>${rk(g.hrk)}${E(g.h)}</span>${sc?`<b>${g.hs}</b>`:""}</div>
+<div class="f">Pick: <b>${E(g.pick)}</b> by ${g.by.toFixed(1)} (${g.wp}%)<br>Line: ${line(g)}<div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:6px">${done?`<span class="chip ${g.hit?"w":"l"}">${g.hit?"✓ Winner":"✗ Winner"}</span><span class="chip ${g.ah==null?"":g.ah?"w":"l"}">${g.ah==null?"Spread push":g.ah?"✓ Spread":"✗ Spread"}</span>`:""}${g.dis?'<span class="chip d">Against the market</span>':""}</div></div></div>`};
+$("freshl").textContent=D.fresh.length?`${D.fresh.length} game${D.fresh.length>1?"s":""} finished: ${D.fresh.filter(g=>g.hit).length} winner${D.fresh.filter(g=>g.hit).length===1?"":"s"} picked, ${D.fresh.filter(g=>g.ah).length} covered on our side.`:"No games finished since the last update.";
+$("fresh").innerHTML=D.fresh.map(g=>card(g,1)).join("");
+$("next").innerHTML=D.next.map(g=>card(g,0)).join("");
+$("nextl").textContent=(D.next.length?"Picks from tonight's ratings. They lock at kickoff and count as published. ":"")+(r.logged[0]+r.logged[1]?`Published here so far: ${R(r.logged)}. `:"")+(D.tbd.length?"Still waiting on teams: "+D.tbd.map(t=>`${t.note.replace(/ Presented.*/,"").replace(" at the "," (")+(t.note.includes(" at the ")?")":"")}, ${t.day}${t.has?`, with ${t.has} in`:""}`).join("; ")+".":D.done?"The season is complete.":"");
+/* interval plot, 30-70% */
+const X=v=>Math.max(0,Math.min(100,(v-35)/30*100));
+$("iv").innerHTML=D.tests.map(t=>{const sig=t.lo>50||t.hi<50;return `<div class="l">${E(t.t)}<small>${E(t.s)}</small></div><div class="plot ${sig?"sig":""}" title="${t.p}% (${t.lo} to ${t.hi})"><i class="mid"></i><i class="rng" style="left:${X(t.lo)}%;width:${X(t.hi)-X(t.lo)}%"></i><i class="dot" style="left:${X(t.p)}%"></i></div><div class="v"><b>${t.p}%</b><small>${t.w}–${t.l}</small></div>`}).join("")+`<div class="pad"></div><div class="ax">${[40,50,60].map(v=>`<span style="left:${X(v)}%">${v}%</span>`).join("")}</div><div class="pad"></div>`;
+/* on narrow screens the value sits beside its label */
+const iv=$("iv"),mq=matchMedia("(max-width:820px)"),ord=()=>{[...iv.children].forEach((c,i)=>{const k=i%3,n=Math.floor(i/3);c.style.order=mq.matches?n*3+(k===1?2:k===2?1:0):""})};ord();mq.addEventListener("change",ord);
+/* tables */
+const tb=(id,h,b)=>$(id).innerHTML=(h?`<thead><tr>${h.map(x=>`<th class="${x[1]||""}">${x[0]}</th>`).join("")}</tr></thead>`:"")+`<tbody>${b.join("")}</tbody>`;
+$("mvl").textContent=`When a line moved 3 or more points after a card, it moved toward our number ${D.moves.toward} times and away ${D.moves.away}.`;
+tb("moves",[["Our side"],["Published","r"],["Closed","r"],["Covered","r"]],D.moves.rows.map(m=>`<tr><td><b>${E(m.t)}</b> <small>Wk ${m.wk}, ${m.won?"beat":"lost to"} ${E(m.o)} ${E(m.score)}</small></td><td class="r nw">${S(m.a)}</td><td class="r nw">${S(m.b)}</td><td class="r ${m.cov?"good":"bad"}">${m.cov?"✓":"✗"}</td></tr>`));
+tb("calls",[["Winner"],["Underdog by","r"],["Pick","r"]],D.calls.slice(0,10).map(c=>`<tr><td><b>${E(c.w)}</b> <small>${E(c.ws+"–"+c.ls)} over ${E(c.l)}, ${c.d}</small></td><td class="r">${c.pts}</td><td class="r nw"><small>${SRC[c.src]}</small></td></tr>`));
+for(const k of["best","worst"])tb(k,[["Team"],["Our spread side","r"],["Team vs. line","r"]],D[k].map(t=>`<tr><td><b>${E(t.t)}</b></td><td class="r nw">${t.w}–${t.l}</td><td class="r nw">${S1(t.vk)}</td></tr>`));
+tb("mkt",[["Bet"],["Record","r"],["Win %","r"]],D.market.map(m=>`<tr><td>${E(m.t)}</td><td class="r nw">${R(m.r)}</td><td class="r">${m.p.toFixed(1)}</td></tr>`));
+const mv=(a,b)=>a===b?"<small>same</small>":a>b?`<span class="good">▲ ${a-b}</span>`:`<span class="bad">▼ ${b-a}</span>`;
+tb("top",[["#"],["Team"],["Rating","r"],["Preseason","r"],["Move","r"]],D.top.map(t=>`<tr><td>${t.r}</td><td><b>${E(t.t)}</b> <small class="hide">${E(t.c)}</small></td><td class="r">${t.v.toFixed(1)}</td><td class="r">#${t.pre}</td><td class="r nw">${mv(t.pre,t.r)}</td></tr>`));
+for(const k of["up","down"])tb(k,null,D[k].map(t=>`<tr><td><b>${E(t.t)}</b></td><td class="r nw">#${t.a} → #${t.b}</td></tr>`));
+$("cal").innerHTML=D.cal.map(c=>`<div class="pair"><div class="b">${c.b}<small>${c.n} games</small></div><div class="bar"><i style="width:${c.said}%"></i></div><div class="r">${c.said}%</div><div class="bar m"><i style="width:${c.won}%"></i></div><div class="r"><b>${c.won}%</b></div></div>`).join("");
+const cm=Math.max(...D.conf.map(c=>Math.max(Math.abs(c.vm),Math.abs(c.vk))))*1.08;
+$("conf").innerHTML=D.conf.map(c=>{const w=Math.abs(c.vm)/cm*50;return `<div>${E(c.c)}</div><div class="dv" title="${E(c.c)}: ${S1(c.vm)} vs our model, ${S1(c.vk)} vs the line, ${c.n} games"><s></s><i style="left:${c.vm<0?50-w:50}%;width:${w}%"></i><u style="left:${50+c.vk/cm*50}%"></u></div><div class="r">${S1(c.vm)}</div>`}).join("");
+/* weekly line chart */
+const wk=$("wk"),svg=wk.firstElementChild,tip=wk.lastElementChild,W=D.weeks,beat=W.filter(w=>w.mae<w.mmae).map(w=>w.lab==="Titles"?"championship weekend":w.lab==="Bowls"?"the bowls":w.lab.replace("Wk","Week"));
+$("wkn").textContent=beat.length?`We were closer than the closing line in ${beat.join(", ").replace(/, ([^,]*)$/," and $1")}.`:"";
+let geo;const draw=()=>{const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;const nar=w<560,m={l:30,r:nar?14:88,t:14,b:26},lo=4,hi=Math.ceil(Math.max(...W.flatMap(x=>[x.mae,x.mmae]))/2)*2,x=i=>m.l+i*(w-m.l-m.r)/(W.length-1),y=v=>m.t+(hi-v)/(hi-lo)*(h-m.t-m.b);geo={x,y,w};
+let s="";for(let v=lo;v<=hi;v+=4)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--hair)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--faint)">${v}</text>`;
+W.forEach((k,i)=>{const n=k.lab.replace("Wk ","");if(!nar||i%3===0&&i<13||i===W.length-1)s+=`<text x="${x(i)}" y="${h-6}" text-anchor="${i===W.length-1&&nar?"end":"middle"}" font-size="13" fill="var(--faint)">${n}</text>`});
+const pth=k=>W.map((a,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(a[k]).toFixed(1)).join("");
+s+=`<line id="hair" y1="${m.t}" y2="${h-m.b}" stroke="var(--hair-2)" visibility="hidden"/><path d="${pth("mmae")}" fill="none" stroke="var(--ctx)" stroke-width="2" stroke-linejoin="round"/><path d="${pth("mae")}" fill="none" stroke="var(--turf)" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=W[W.length-1],e=W.length-1;for(const[k,c]of[["mmae","--ctx"],["mae","--turf"]])s+=`<circle cx="${x(e)}" cy="${y(L[k])}" r="4.5" fill="var(${c})" stroke="var(--surface)" stroke-width="2"/>`;
+if(!nar){let a=y(L.mae),b=y(L.mmae);if(Math.abs(a-b)<17){const c=(a+b)/2,d=a<b?-8.5:8.5;a=c+d;b=c-d}s+=`<text x="${x(e)+10}" y="${a+4}" font-size="14" fill="var(--ink)">Model ${L.mae.toFixed(1)}</text><text x="${x(e)+10}" y="${b+4}" font-size="14" fill="var(--muted)">Line ${L.mmae.toFixed(1)}</text>`}
+svg.innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+wk.addEventListener("pointermove",ev=>{if(!geo)return;const px=ev.clientX-wk.getBoundingClientRect().left;let i=0;W.forEach((_,j)=>{if(Math.abs(geo.x(j)-px)<Math.abs(geo.x(i)-px))i=j});const k=W[i],hl=svg.querySelector("#hair");hl.setAttribute("x1",geo.x(i));hl.setAttribute("x2",geo.x(i));hl.setAttribute("visibility","visible");
+tip.innerHTML=`<b>${k.lab.replace("Wk","Week").replace("Titles","Title games")}</b>, ${k.n} games<br>Model ${k.mae.toFixed(1)}, line ${k.mmae.toFixed(1)}<br>Winners ${R(k.su)}<br>Spread ${R(k.ats)}`;tip.style.left=Math.max(0,Math.min(geo.w-176,geo.x(i)+(geo.x(i)>geo.w/2?-190:14)))+"px";tip.style.top="8px";tip.style.opacity=1});
+wk.addEventListener("pointerleave",()=>{tip.style.opacity=0;svg.querySelector("#hair")?.setAttribute("visibility","hidden")});
+/* every game */
+let F="all",N=25;const T={all:()=>1,dis:g=>g.dis,miss:g=>!g.hit,bowl:g=>g.w==="Bowl"};
+const list=()=>{const q=$("q").value.trim().toLowerCase(),xs=D.games.filter(T[F]).filter(g=>!q||g.a.toLowerCase().includes(q)||g.h.toLowerCase().includes(q));
+tb("all",[["Week"],["Final"],["Pick"],["Odds","r"],["Line","hide"],["Winner","r"],["Spread","r"]],xs.length?xs.slice(0,N).map(g=>{const aw=g.as_>g.hs,W1=[aw?g.a:g.h,Math.max(g.as_,g.hs)],L1=[aw?g.h:g.a,Math.min(g.as_,g.hs)];return `<tr><td class="nw">${g.w}</td><td><b>${E(W1[0])} ${W1[1]}</b>, ${E(L1[0])} ${L1[1]}</td><td>${E(g.pick)}</td><td class="r">${g.wp}%</td><td class="hide nw">${line(g)}</td><td class="r ${g.hit?"good":"bad"}">${g.hit?"✓":"✗"}</td><td class="r ${g.ah==null?"":g.ah?"good":"bad"}">${g.ah==null?"push":g.ah?"✓":"✗"}</td></tr>`}):['<tr><td colspan="7">No games match.</td></tr>']);
+$("more").hidden=xs.length<=N;$("more").textContent=`Show more (${xs.length-N} left)`};
+$("q").addEventListener("input",()=>{N=25;list()});$("more").addEventListener("click",()=>{N+=75;list()});
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;N=25;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));list()}));list();
+}</script></body></html>
