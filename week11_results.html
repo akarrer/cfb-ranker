@@ -1,0 +1,297 @@
+<title>Week 11 Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --ground:#eceeec; --surface:#ffffff; --surface-2:#f5f7f5; --rail:#e4e8e5;
+    --ink:#111614; --muted:#566260; --faint:#87918c;
+    --hair:#dde2df; --hair-hard:#c6cec9;
+    --turf:#16794f; --turf-soft:#e2f0e8; --turf-line:#b5d8c6;
+    --clay:#a8432a; --clay-soft:#f8e6df; --clay-line:#e8c4b6;
+    --chalk:#93670f; --chalk-soft:#f6eeda; --chalk-line:#e6d3a6;
+    --bar-bg:#e7ebe8;
+    --shadow:0 1px 1px rgba(17,22,20,.04),0 8px 22px rgba(17,22,20,.07);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1b2320;
+    --ink:#e8ede9; --muted:#9aa7a1; --faint:#6b7873;
+    --hair:#232b27; --hair-hard:#34403a;
+    --turf:#45c28c; --turf-soft:#12261c; --turf-line:#1f4634;
+    --clay:#e07f60; --clay-soft:#2a1610; --clay-line:#48241a;
+    --chalk:#d7a84b; --chalk-soft:#251d10; --chalk-line:#423419;
+    --bar-bg:#222a26;
+    --shadow:0 1px 1px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1b2320;
+    --ink:#e8ede9; --muted:#9aa7a1; --faint:#6b7873;
+    --hair:#232b27; --hair-hard:#34403a;
+    --turf:#45c28c; --turf-soft:#12261c; --turf-line:#1f4634;
+    --clay:#e07f60; --clay-soft:#2a1610; --clay-line:#48241a;
+    --chalk:#d7a84b; --chalk-soft:#251d10; --chalk-line:#423419;
+    --bar-bg:#222a26;
+    --shadow:0 1px 1px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font:15.5px/1.5 "Source Sans 3",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding-block:28px 72px;padding-left:18px;padding-right:18px}
+  .cond{font-family:"Barlow Condensed","Source Sans 3",sans-serif}
+  .num{font-variant-numeric:tabular-nums}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--turf);font-weight:700;margin:0 0 4px}
+  h1{font:700 clamp(38px,7vw,64px)/.92 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+  .sub{color:var(--muted);margin:10px 0 0;max-width:68ch}
+  h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:40px 0 4px}
+  .lede{color:var(--muted);margin:0 0 14px;max-width:70ch;font-size:14.5px}
+  .lede b{color:var(--ink)}
+
+  /* scoreboard */
+  .board{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:12px;margin-top:22px}
+  @media (max-width:760px){.board{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--hair);border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
+  .panel .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .panel .big{font:700 52px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
+  .panel .big small{font-size:22px;color:var(--muted);font-weight:600;margin-left:8px}
+  .split{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bar-bg);margin:12px 0 8px;gap:2px}
+  .split i{display:block;height:100%}
+  .split .w{background:var(--turf)} .split .l{background:var(--clay)} .split .p{background:var(--faint)}
+  .panel .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+  .panel .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .mini{display:flex;flex-direction:column;gap:10px}
+  .mini .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--hair);padding-bottom:8px}
+  .mini .row:last-child{border-bottom:none;padding-bottom:0}
+  .mini .row span{font-size:13px;color:var(--muted)}
+  .mini .row b{font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+  .bad{color:var(--clay)} .good{color:var(--turf)}
+
+  /* headlines */
+  .heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .head{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--faint);border-radius:6px;padding:14px 16px}
+  .head.bad{border-top-color:var(--clay)} .head.good{border-top-color:var(--turf)} .head.neutral{border-top-color:var(--chalk)}
+  .head h3{font:700 19px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--ink);letter-spacing:.02em}
+  .head p{margin:0;color:var(--muted);font-size:14px}
+  .takeaway{margin-top:12px;background:var(--surface-2);border:1px solid var(--hair);border-radius:6px;padding:12px 16px;color:var(--muted);font-size:14.5px}
+  .takeaway b{color:var(--ink)}
+
+  /* game cards */
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .gc{background:var(--surface);border:1px solid var(--hair);border-radius:6px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .gc .tm{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px 8px;align-items:baseline}
+  .gc .tm .n{font-weight:600;font-size:15px} .gc .tm .n .rk{color:var(--faint);font-size:12px;font-weight:600;margin-right:5px}
+  .gc .tm .s{font:700 24px/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+  .gc .tm .lose{color:var(--faint)} .gc .tm .lose .rk{color:var(--faint)}
+  .gc .ft{margin-top:auto;border-top:1px solid var(--hair);background:var(--surface-2);padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+  .meter{display:inline-block;width:46px;height:5px;border-radius:3px;background:var(--bar-bg);vertical-align:middle;margin:0 6px 0 2px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--ink);opacity:.55}
+  .chip{display:inline-flex;align-items:center;gap:4px;font:700 11px/1 "Source Sans 3",sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:3px;border:1px solid}
+  .chip.w{color:var(--turf);background:var(--turf-soft);border-color:var(--turf-line)}
+  .chip.l{color:var(--clay);background:var(--clay-soft);border-color:var(--clay-line)}
+  .chip.p{color:var(--muted);background:var(--surface);border-color:var(--hair-hard)}
+  .chip.dis{color:var(--chalk);background:var(--chalk-soft);border-color:var(--chalk-line)}
+  .gc .ft .sp{margin-left:auto;display:flex;gap:6px}
+
+  /* calibration */
+  .cal{background:var(--surface);border:1px solid var(--hair);border-radius:6px;padding:14px 16px;box-shadow:var(--shadow)}
+  .cal svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:2px 0 6px;flex-wrap:wrap}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+  /* rankings */
+  .rk-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+  @media (max-width:760px){.rk-wrap{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
+  .card h3{font:700 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0;padding:12px 14px 8px}
+  table{border-collapse:collapse;width:100%}
+  td,th{padding:7px 12px;font-variant-numeric:tabular-nums;text-align:left;border-top:1px solid var(--hair);font-size:14px}
+  th{font:700 10.5px/1.4 "Source Sans 3",sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);background:var(--surface-2);border-top:none}
+  td.r,th.r{text-align:right}
+  .rkn{font:700 18px/1 "Barlow Condensed",sans-serif;width:38px}
+  .cf{color:var(--faint);font-size:12.5px}
+  .up{color:var(--turf);font-weight:700} .dn{color:var(--clay);font-weight:700} .eq{color:var(--faint)}
+  .mover{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-top:1px solid var(--hair);font-size:14px}
+  .mover span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note2{padding:10px 14px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+
+  /* full board */
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+  .tools input{flex:1 1 200px;min-width:0;max-width:280px;background:var(--surface);border:1px solid var(--hair-hard);border-radius:4px;padding:8px 10px;color:var(--ink);font:14px "Source Sans 3",sans-serif}
+  .tools input:focus{outline:2px solid var(--turf);outline-offset:1px}
+  .fb{font:600 12.5px/1 "Source Sans 3",sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--hair-hard);border-radius:999px;padding:7px 11px;cursor:pointer}
+  .fb[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .fb:focus-visible{outline:2px solid var(--turf);outline-offset:2px}
+  .fb span{opacity:.6;margin-left:3px}
+  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--hair);border-radius:6px;box-shadow:var(--shadow)}
+  .gb{min-width:720px}
+  .gb th.sortable{cursor:pointer;user-select:none}
+  .gb th.sortable:hover{color:var(--ink)}
+  .gb .fin{white-space:nowrap}
+  .gb .fin .w{font-weight:700} .gb .fin .l{color:var(--muted)}
+  .gb .fin .at{color:var(--faint);margin:0 5px}
+  .gb tr.miss td:first-child{box-shadow:inset 3px 0 0 var(--clay)}
+  .gb tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--turf)}
+  .empty{padding:24px;text-align:center;color:var(--muted)}
+
+  /* season */
+  .season td,.season th{text-align:right} .season td:first-child,.season th:first-child{text-align:left}
+  .season tr.tot td{font-weight:700;border-top:1.5px solid var(--hair-hard)}
+  footer{margin-top:26px;color:var(--faint);font-size:12.5px;line-height:1.65}
+  @media (prefers-reduced-motion:no-preference){.split i{transition:width .4s ease}}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">cfb ranker &middot; week 11 results</p>
+    <h1>Week 11 report</h1>
+    <p class="sub">All 129 games on the Week&nbsp;11 card (published Nov 8; games Nov 10&ndash;14), graded straight up on the final
+      score and against DraftKings' closing line.</p>
+  </header>
+
+  <div class="board">
+    <div class="panel">
+      <div class="k">Straight up</div>
+      <div class="big">86&ndash;43<small>67%</small></div>
+      <div class="split" aria-hidden="true"><i class="w" style="width:66.7%"></i><i class="l" style="width:33.3%"></i></div>
+      <div class="meta"><span>FBS vs FBS <b>49&ndash;18</b></span><span>Expected <b>95</b> wins</span><span>Season <b>693&ndash;338</b></span></div>
+    </div>
+    <div class="panel">
+      <div class="k">Against the spread</div>
+      <div class="big">32&ndash;34&ndash;1<small>48%</small></div>
+      <div class="split" aria-hidden="true"><i class="w" style="width:47.8%"></i><i class="l" style="width:50.7%"></i><i class="p" style="width:1.5%"></i></div>
+      <div class="meta"><span>vs closing line</span><span>Season <b>256&ndash;290&ndash;10</b></span></div>
+    </div>
+    <div class="panel mini">
+      <div class="row"><span>Picked against<br>the market</span><b class="good">6&ndash;5</b></div>
+      <div class="row"><span>Season, same</span><b>33&ndash;67</b></div>
+    </div>
+  </div>
+
+  <h2>The week in three lines</h2>
+  <div class="heads" id="heads"></div>
+  <div class="takeaway"><b>Takeaway.</b> One good week doesn't change the season pattern: when the model disagrees with the market, the favorite has still won 67 of 100. Against the spread it's 256&ndash;290&ndash;10 for the season. Its useful output is the straight-up pick when it agrees with the market, and the win probability.</div>
+
+  <h2>The big games</h2>
+  <p class="lede">Final score, the model's pick and how confident it was, and how the pick did straight up and against the spread.</p>
+  <div class="games" id="games"></div>
+
+  <h2>How the confidence held up</h2>
+  <p class="lede">This week's picks grouped by the model's win probability: what it predicted versus how often the pick won.</p>
+  <div class="cal">
+    <div class="legend"><span><span class="sw" style="background:var(--faint)"></span>Predicted</span><span><span class="sw" style="background:var(--turf)"></span>Actual</span></div>
+    <svg id="calsvg" viewBox="0 0 640 220" role="img" aria-label="Predicted versus actual win rate by confidence bucket"></svg>
+  </div>
+
+  <h2>Re-ranked</h2>
+  <p class="lede">Re-run Nov 15 with every Week 11 result (1,344 results; talent .55 / schedule .35; EA rosters of Oct 24). Georgia retakes #1 after beating Missouri by 27; UCLA's 8-point win over Illinois drops it to #2. Penn State (20 &rarr; 12) and Texas Tech (23 &rarr; 13) jump. Clemson falls from 43 to 77 after losing 20&ndash;6 at home to Georgia Tech, and West Virginia from 46 to 82 after a 37&ndash;14 home loss to Kansas.</p>
+  <div class="rk-wrap">
+    <div class="card"><h3>FBS top 25</h3>
+      <table><thead><tr><th>#</th><th>Team</th><th class="r">Rating</th><th class="r">Was</th></tr></thead><tbody id="top"></tbody></table>
+    </div>
+    <div class="card"><h3>Biggest risers</h3><div id="risers"></div>
+      <h3 style="border-top:1px solid var(--hair)">Biggest fallers</h3><div id="fallers"></div>
+      <div class="note2" id="inout"></div>
+    </div>
+  </div>
+
+  <h2>Every game</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a team" aria-label="Find a team">
+    <button class="fb" id="f-fbs" aria-pressed="true">FBS</button>
+    <button class="fb" id="f-all" aria-pressed="false">All</button>
+    <button class="fb" id="f-miss" aria-pressed="false">Misses</button>
+    <button class="fb" id="f-dis" aria-pressed="false">Against market</button>
+    <button class="fb" id="f-atsw" aria-pressed="false">ATS wins</button>
+    <button class="fb" id="f-atsl" aria-pressed="false">ATS losses</button>
+  </div>
+  <div class="tablewrap">
+    <table class="gb">
+      <thead><tr><th class="sortable" data-k="t">Day</th><th>Final</th><th>Pick</th><th class="sortable r" data-k="wp">Win %</th><th>Close</th><th>Spread side</th><th>Result</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <h2>Season so far</h2>
+  <div class="tablewrap">
+    <table class="season" style="min-width:560px">
+      <thead><tr><th>Week</th><th>Straight up</th><th>Win %</th><th>Against the spread</th><th>Against market</th></tr></thead>
+      <tbody id="season"></tbody>
+    </table>
+  </div>
+
+  <footer>Scores and closing lines: ESPN / DraftKings. Win % assumes a 14-point standard deviation around the model's
+    margin. Card ranks are the pre-week ranks the picks were made from. A model's output, not betting advice.</footer>
+</div>
+<script>
+const D={"G":[{"id":"401866458","day":"Tue","t":"202611101900","a":"Western Michigan","h":"Akron","as_":42,"hs":14,"ark":76,"hrk":159,"fbs":true,"pick":"Western Michigan","hit":true,"wp":91,"close":15.5,"fav":"Western Michigan","cl":15.5,"ats":"Western Michigan","atsn":-14.0,"ah":true,"dis":false,"big":false},{"id":"401866459","day":"Tue","t":"202611101900","a":"Kent State","h":"Bowling Green","as_":28,"hs":33,"ark":161,"hrk":134,"fbs":true,"pick":"Bowling Green","hit":true,"wp":76,"close":-3.5,"fav":"Bowling Green","cl":3.5,"ats":"Bowling Green","atsn":-5.5,"ah":true,"dis":false,"big":false},{"id":"401866460","day":"Tue","t":"202611102000","a":"Ohio","h":"Miami (Ohio)","as_":17,"hs":34,"ark":78,"hrk":112,"fbs":true,"pick":"Ohio","hit":false,"wp":67,"close":1.5,"fav":"Ohio","cl":1.5,"ats":"Ohio","atsn":1.5,"ah":false,"dis":true,"big":false},{"id":"401866461","day":"Wed","t":"202611111930","a":"Buffalo","h":"Ball State","as_":28,"hs":7,"ark":86,"hrk":135,"fbs":true,"pick":"Buffalo","hit":true,"wp":76,"close":1.5,"fav":"Buffalo","cl":1.5,"ats":"Buffalo","atsn":-3.0,"ah":true,"dis":false,"big":false},{"id":"401866462","day":"Wed","t":"202611111930","a":"Sacramento State","h":"Central Michigan","as_":7,"hs":28,"ark":141,"hrk":101,"fbs":true,"pick":"Central Michigan","hit":true,"wp":80,"close":-17.5,"fav":"Central Michigan","cl":17.5,"ats":"Sacramento State","atsn":15.5,"ah":false,"dis":false,"big":false},{"id":"401866463","day":"Wed","t":"202611111930","a":"UMass","h":"Toledo","as_":0,"hs":24,"ark":125,"hrk":61,"fbs":true,"pick":"Toledo","hit":true,"wp":91,"close":-14.0,"fav":"Toledo","cl":14.0,"ats":"Toledo","atsn":-14.0,"ah":true,"dis":false,"big":false},{"id":"401862824","day":"Thu","t":"202611122000","a":"Memphis","h":"USF","as_":52,"hs":41,"ark":58,"hrk":93,"fbs":true,"pick":"Memphis","hit":true,"wp":68,"close":4.5,"fav":"Memphis","cl":4.5,"ats":"USF","atsn":6.5,"ah":false,"dis":false,"big":false},{"id":"401869969","day":"Thu","t":"202611122100","a":"Louisiana","h":"UL Monroe","as_":42,"hs":21,"ark":104,"hrk":138,"fbs":true,"pick":"Louisiana","hit":true,"wp":67,"close":10.0,"fav":"Louisiana","cl":10.0,"ats":"UL Monroe","atsn":11.5,"ah":false,"dis":false,"big":false},{"id":"401858293","day":"Fri","t":"202611131900","a":"Florida State","h":"Pittsburgh","as_":16,"hs":10,"ark":68,"hrk":62,"fbs":true,"pick":"Pittsburgh","hit":false,"wp":59,"close":-3.0,"fav":"Pittsburgh","cl":3.0,"ats":"Florida State","atsn":3.5,"ah":true,"dis":false,"big":false},{"id":"401858526","day":"Fri","t":"202611132100","a":"Illinois","h":"UCLA","as_":14,"hs":22,"ark":18,"hrk":1,"fbs":true,"pick":"UCLA","hit":true,"wp":88,"close":-10.5,"fav":"UCLA","cl":10.5,"ats":"UCLA","atsn":-8.5,"ah":false,"dis":false,"big":true},{"id":"401868157","day":"Fri","t":"202611132200","a":"Southern Utah","h":"Portland State","as_":23,"hs":21,"ark":157,"hrk":214,"fbs":false,"pick":"Southern Utah","hit":true,"wp":77,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856860","day":"Fri","t":"202611132215","a":"Houston","h":"Colorado","as_":32,"hs":42,"ark":25,"hrk":80,"fbs":true,"pick":"Houston","hit":false,"wp":84,"close":7.5,"fav":"Houston","cl":7.5,"ats":"Houston","atsn":-10.5,"ah":false,"dis":false,"big":false},{"id":"401856864","day":"Sat","t":"202611140000","a":"Utah","h":"Arizona","as_":40,"hs":39,"ark":8,"hrk":29,"fbs":true,"pick":"Utah","hit":true,"wp":72,"close":2.5,"fav":"Utah","cl":2.5,"ats":"Utah","atsn":-2.5,"ah":false,"dis":false,"big":true},{"id":"401856858","day":"Sat","t":"202611140000","a":"Baylor","h":"BYU","as_":7,"hs":28,"ark":36,"hrk":30,"fbs":true,"pick":"BYU","hit":true,"wp":62,"close":-8.5,"fav":"BYU","cl":8.5,"ats":"Baylor","atsn":7.0,"ah":false,"dis":false,"big":false},{"id":"401858296","day":"Sat","t":"202611141200","a":"Duke","h":"Miami","as_":25,"hs":36,"ark":32,"hrk":17,"fbs":true,"pick":"Miami","hit":true,"wp":69,"close":-14.0,"fav":"Miami","cl":14.0,"ats":"Duke","atsn":14.5,"ah":true,"dis":false,"big":false},{"id":"401858522","day":"Sat","t":"202611141200","a":"Northwestern","h":"Ohio State","as_":19,"hs":28,"ark":28,"hrk":15,"fbs":true,"pick":"Ohio State","hit":true,"wp":69,"close":-14.5,"fav":"Ohio State","cl":14.5,"ats":"Northwestern","atsn":10.5,"ah":true,"dis":false,"big":true},{"id":"401858301","day":"Sat","t":"202611141200","a":"Wake Forest","h":"SMU","as_":49,"hs":7,"ark":13,"hrk":39,"fbs":true,"pick":"Wake Forest","hit":true,"wp":69,"close":-2.5,"fav":"SMU","cl":2.5,"ats":"Wake Forest","atsn":-2.5,"ah":true,"dis":false,"big":false},{"id":"401856859","day":"Sat","t":"202611141200","a":"Cincinnati","h":"Iowa State","as_":13,"hs":41,"ark":50,"hrk":51,"fbs":true,"pick":"Iowa State","hit":true,"wp":57,"close":-2.5,"fav":"Iowa State","cl":2.5,"ats":"Iowa State","atsn":-1.5,"ah":true,"dis":false,"big":false},{"id":"401856886","day":"Sat","t":"202611141200","a":"Auburn","h":"Mississippi State","as_":41,"hs":9,"ark":42,"hrk":77,"fbs":true,"pick":"Auburn","hit":true,"wp":70,"close":2.5,"fav":"Auburn","cl":2.5,"ats":"Auburn","atsn":-3.5,"ah":true,"dis":false,"big":false},{"id":"401858300","day":"Sat","t":"202611141200","a":"Syracuse","h":"NC State","as_":34,"hs":31,"ark":71,"hrk":91,"fbs":true,"pick":"Syracuse","hit":true,"wp":58,"close":3.0,"fav":"Syracuse","cl":3.0,"ats":"Syracuse","atsn":-2.5,"ah":null,"dis":false,"big":false},{"id":"401858520","day":"Sat","t":"202611141200","a":"Wisconsin","h":"Maryland","as_":21,"hs":24,"ark":19,"hrk":52,"fbs":true,"pick":"Wisconsin","hit":false,"wp":76,"close":8.5,"fav":"Wisconsin","cl":8.5,"ats":"Wisconsin","atsn":-7.5,"ah":false,"dis":false,"big":false},{"id":"401861967","day":"Sat","t":"202611141200","a":"James Madison","h":"Connecticut","as_":22,"hs":46,"ark":87,"hrk":113,"fbs":true,"pick":"James Madison","hit":false,"wp":61,"close":4.5,"fav":"James Madison","cl":4.5,"ats":"James Madison","atsn":-3.0,"ah":false,"dis":false,"big":false},{"id":"401866687","day":"Sat","t":"202611141200","a":"Maine","h":"UAlbany","as_":3,"hs":37,"ark":253,"hrk":185,"fbs":false,"pick":"UAlbany","hit":true,"wp":91,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401866688","day":"Sat","t":"202611141200","a":"Bryant","h":"Sacred Heart","as_":31,"hs":23,"ark":188,"hrk":222,"fbs":false,"pick":"Bryant","hit":true,"wp":65,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401866689","day":"Sat","t":"202611141200","a":"Towson","h":"Rhode Island","as_":19,"hs":16,"ark":201,"hrk":234,"fbs":false,"pick":"Towson","hit":true,"wp":66,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401866693","day":"Sat","t":"202611141200","a":"Merrimack","h":"Monmouth","as_":29,"hs":28,"ark":229,"hrk":163,"fbs":false,"pick":"Monmouth","hit":false,"wp":91,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867811","day":"Sat","t":"202611141200","a":"Columbia","h":"Brown","as_":20,"hs":28,"ark":260,"hrk":186,"fbs":false,"pick":"Brown","hit":true,"wp":95,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867853","day":"Sat","t":"202611141200","a":"Illinois State","h":"Youngstown State","as_":34,"hs":33,"ark":127,"hrk":67,"fbs":false,"pick":"Youngstown State","hit":false,"wp":91,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867905","day":"Sat","t":"202611141200","a":"Central Connecticut","h":"Long Island University","as_":14,"hs":20,"ark":122,"hrk":226,"fbs":false,"pick":"Central Connecticut","hit":false,"wp":94,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867923","day":"Sat","t":"202611141200","a":"Stonehill","h":"Robert Morris","as_":3,"hs":14,"ark":196,"hrk":177,"fbs":false,"pick":"Robert Morris","hit":true,"wp":69,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867934","day":"Sat","t":"202611141200","a":"New Haven","h":"Wagner","as_":10,"hs":14,"ark":218,"hrk":232,"fbs":false,"pick":"New Haven","hit":false,"wp":55,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867970","day":"Sat","t":"202611141200","a":"Norfolk State","h":"Morgan State","as_":7,"hs":17,"ark":240,"hrk":254,"fbs":false,"pick":"Norfolk State","hit":false,"wp":54,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868014","day":"Sat","t":"202611141200","a":"Georgetown","h":"Fordham","as_":15,"hs":37,"ark":239,"hrk":251,"fbs":false,"pick":"Georgetown","hit":false,"wp":51,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868027","day":"Sat","t":"202611141200","a":"Villanova","h":"Holy Cross","as_":27,"hs":30,"ark":166,"hrk":197,"fbs":false,"pick":"Villanova","hit":false,"wp":66,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868217","day":"Sat","t":"202611141200","a":"Butler","h":"Marist","as_":28,"hs":0,"ark":150,"hrk":233,"fbs":false,"pick":"Butler","hit":true,"wp":90,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868225","day":"Sat","t":"202611141200","a":"Davidson","h":"Dayton","as_":3,"hs":34,"ark":248,"hrk":164,"fbs":false,"pick":"Dayton","hit":true,"wp":95,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868272","day":"Sat","t":"202611141200","a":"Presbyterian","h":"Morehead State","as_":25,"hs":28,"ark":238,"hrk":259,"fbs":false,"pick":"Presbyterian","hit":false,"wp":65,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868395","day":"Sat","t":"202611141200","a":"The Citadel","h":"VMI","as_":24,"hs":21,"ark":246,"hrk":257,"fbs":false,"pick":"The Citadel","hit":true,"wp":53,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401869155","day":"Sat","t":"202611141200","a":"Mercyhurst","h":"Duquesne","as_":10,"hs":20,"ark":250,"hrk":184,"fbs":false,"pick":"Duquesne","hit":true,"wp":90,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401870842","day":"Sat","t":"202611141200","a":"Princeton","h":"Yale","as_":0,"hs":28,"ark":181,"hrk":230,"fbs":false,"pick":"Princeton","hit":false,"wp":74,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401858297","day":"Sat","t":"202611141230","a":"Georgia Tech","h":"Clemson","as_":20,"hs":6,"ark":118,"hrk":43,"fbs":true,"pick":"Clemson","hit":false,"wp":95,"close":-15.5,"fav":"Clemson","cl":15.5,"ats":"Clemson","atsn":-13.5,"ah":false,"dis":false,"big":false},{"id":"401858525","day":"Sat","t":"202611141230","a":"Nebraska","h":"Rutgers","as_":31,"hs":0,"ark":38,"hrk":70,"fbs":true,"pick":"Nebraska","hit":true,"wp":69,"close":15.5,"fav":"Nebraska","cl":15.5,"ats":"Rutgers","atsn":13.5,"ah":false,"dis":false,"big":false},{"id":"401856889","day":"Sat","t":"202611141245","a":"Alabama","h":"Vanderbilt","as_":21,"hs":6,"ark":5,"hrk":59,"fbs":true,"pick":"Alabama","hit":true,"wp":94,"close":15.5,"fav":"Alabama","cl":15.5,"ats":"Alabama","atsn":-19.5,"ah":false,"dis":false,"big":false},{"id":"401862825","day":"Sat","t":"202611141300","a":"East Carolina","h":"Charlotte","as_":17,"hs":16,"ark":98,"hrk":151,"fbs":true,"pick":"East Carolina","hit":true,"wp":77,"close":12.5,"fav":"East Carolina","cl":12.5,"ats":"Charlotte","atsn":11.5,"ah":true,"dis":false,"big":false},{"id":"401862829","day":"Sat","t":"202611141300","a":"UAB","h":"Temple","as_":36,"hs":10,"ark":106,"hrk":158,"fbs":true,"pick":"UAB","hit":true,"wp":75,"close":-2.5,"fav":"Temple","cl":2.5,"ats":"UAB","atsn":3.0,"ah":true,"dis":true,"big":false},{"id":"401869937","day":"Sat","t":"202611141300","a":"Arkansas State","h":"Coastal Carolina","as_":21,"hs":28,"ark":137,"hrk":162,"fbs":true,"pick":"Arkansas State","hit":false,"wp":61,"close":1.5,"fav":"Arkansas State","cl":1.5,"ats":"Arkansas State","atsn":1.5,"ah":false,"dis":true,"big":false},{"id":"401866690","day":"Sat","t":"202611141300","a":"North Carolina A&T","h":"Hampton","as_":41,"hs":14,"ark":207,"hrk":264,"fbs":false,"pick":"North Carolina A&T","hit":true,"wp":90,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401866691","day":"Sat","t":"202611141300","a":"Stony Brook","h":"New Hampshire","as_":17,"hs":20,"ark":219,"hrk":237,"fbs":false,"pick":"Stony Brook","hit":false,"wp":58,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867833","day":"Sat","t":"202611141300","a":"Dartmouth","h":"Cornell","as_":14,"hs":20,"ark":204,"hrk":247,"fbs":false,"pick":"Dartmouth","hit":false,"wp":72,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867843","day":"Sat","t":"202611141300","a":"Harvard","h":"Pennsylvania","as_":38,"hs":24,"ark":175,"hrk":228,"fbs":false,"pick":"Harvard","hit":true,"wp":75,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867863","day":"Sat","t":"202611141300","a":"Murray State","h":"Indiana State","as_":44,"hs":14,"ark":198,"hrk":187,"fbs":false,"pick":"Indiana State","hit":false,"wp":63,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867958","day":"Sat","t":"202611141300","a":"Delaware State","h":"Howard","as_":24,"hs":30,"ark":231,"hrk":242,"fbs":false,"pick":"Howard","hit":true,"wp":51,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867997","day":"Sat","t":"202611141300","a":"Bucknell","h":"William & Mary","as_":24,"hs":41,"ark":266,"hrk":265,"fbs":false,"pick":"William & Mary","hit":true,"wp":71,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868006","day":"Sat","t":"202611141300","a":"Lafayette","h":"Colgate","as_":7,"hs":19,"ark":241,"hrk":249,"fbs":false,"pick":"Colgate","hit":true,"wp":52,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868286","day":"Sat","t":"202611141300","a":"Valparaiso","h":"Stetson","as_":34,"hs":31,"ark":206,"hrk":263,"fbs":false,"pick":"Valparaiso","hit":true,"wp":89,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868344","day":"Sat","t":"202611141300","a":"Chattanooga","h":"Furman","as_":17,"hs":10,"ark":173,"hrk":224,"fbs":false,"pick":"Chattanooga","hit":true,"wp":72,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868946","day":"Sat","t":"202611141300","a":"Grambling","h":"Bethune-Cookman","as_":32,"hs":21,"ark":235,"hrk":245,"fbs":false,"pick":"Bethune-Cookman","hit":false,"wp":51,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867981","day":"Sat","t":"202611141330","a":"North Carolina Central","h":"South Carolina State","as_":24,"hs":38,"ark":208,"hrk":170,"fbs":false,"pick":"South Carolina State","hit":true,"wp":78,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868351","day":"Sat","t":"202611141330","a":"East Tennessee State","h":"Wofford","as_":20,"hs":17,"ark":190,"hrk":215,"fbs":false,"pick":"East Tennessee State","hit":true,"wp":55,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856862","day":"Sat","t":"202611141400","a":"Kansas State","h":"TCU","as_":10,"hs":20,"ark":94,"hrk":54,"fbs":true,"pick":"TCU","hit":true,"wp":82,"close":-14.0,"fav":"TCU","cl":14.0,"ats":"TCU","atsn":-9.5,"ah":false,"dis":false,"big":false},{"id":"401862828","day":"Sat","t":"202611141400","a":"Tulane","h":"Rice","as_":20,"hs":17,"ark":123,"hrk":147,"fbs":true,"pick":"Tulane","hit":true,"wp":56,"close":-4.0,"fav":"Rice","cl":4.0,"ats":"Tulane","atsn":1.5,"ah":true,"dis":true,"big":false},{"id":"401870769","day":"Sat","t":"202611141400","a":"Kennesaw State","h":"Sam Houston","as_":26,"hs":7,"ark":116,"hrk":176,"fbs":true,"pick":"Kennesaw State","hit":true,"wp":82,"close":9.5,"fav":"Kennesaw State","cl":9.5,"ats":"Kennesaw State","atsn":-8.5,"ah":true,"dis":false,"big":false},{"id":"401866692","day":"Sat","t":"202611141400","a":"Campbell","h":"Elon","as_":24,"hs":28,"ark":168,"hrk":227,"fbs":false,"pick":"Campbell","hit":false,"wp":79,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867888","day":"Sat","t":"202611141400","a":"Northern Iowa","h":"South Dakota","as_":30,"hs":41,"ark":139,"hrk":96,"fbs":false,"pick":"South Dakota","hit":true,"wp":82,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401867893","day":"Sat","t":"202611141400","a":"South Dakota State","h":"Southern Illinois","as_":52,"hs":16,"ark":64,"hrk":132,"fbs":false,"pick":"South Dakota State","hit":true,"wp":85,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868036","day":"Sat","t":"202611141400","a":"Lehigh","h":"Richmond","as_":21,"hs":14,"ark":200,"hrk":244,"fbs":false,"pick":"Lehigh","hit":true,"wp":72,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868058","day":"Sat","t":"202611141400","a":"Abilene Christian","h":"Austin Peay","as_":34,"hs":31,"ark":155,"hrk":124,"fbs":false,"pick":"Austin Peay","hit":false,"wp":75,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868122","day":"Sat","t":"202611141400","a":"Montana State","h":"Northern Colorado","as_":31,"hs":21,"ark":102,"hrk":192,"fbs":false,"pick":"Montana State","hit":true,"wp":93,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868138","day":"Sat","t":"202611141400","a":"Central Arkansas","h":"Eastern Kentucky","as_":38,"hs":35,"ark":217,"hrk":209,"fbs":false,"pick":"Eastern Kentucky","hit":false,"wp":63,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868177","day":"Sat","t":"202611141400","a":"Southeast Missouri State","h":"Charleston Southern","as_":43,"hs":17,"ark":182,"hrk":223,"fbs":false,"pick":"Southeast Missouri State","hit":true,"wp":68,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868192","day":"Sat","t":"202611141400","a":"Gardner-Webb","h":"Western Illinois","as_":7,"hs":45,"ark":189,"hrk":142,"fbs":false,"pick":"Western Illinois","hit":true,"wp":86,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868233","day":"Sat","t":"202611141400","a":"North Alabama","h":"West Georgia","as_":28,"hs":7,"ark":172,"hrk":256,"fbs":false,"pick":"North Alabama","hit":true,"wp":89,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868260","day":"Sat","t":"202611141400","a":"Drake","h":"St. Thomas (MN)","as_":35,"hs":55,"ark":243,"hrk":191,"fbs":false,"pick":"St. Thomas (MN)","hit":true,"wp":85,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401869135","day":"Sat","t":"202611141400","a":"Houston Christian","h":"Northwestern State","as_":28,"hs":21,"ark":203,"hrk":258,"fbs":false,"pick":"Houston Christian","hit":true,"wp":82,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868385","day":"Sat","t":"202611141430","a":"Mercer","h":"Tennessee Tech","as_":38,"hs":31,"ark":146,"hrk":144,"fbs":false,"pick":"Tennessee Tech","hit":false,"wp":58,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856888","day":"Sat","t":"202611141500","a":"Tennessee","h":"Texas A&M","as_":22,"hs":7,"ark":9,"hrk":40,"fbs":true,"pick":"Tennessee","hit":true,"wp":80,"close":1.5,"fav":"Tennessee","cl":1.5,"ats":"Tennessee","atsn":-3.0,"ah":true,"dis":false,"big":true},{"id":"401870796","day":"Sat","t":"202611141500","a":"New Mexico State","h":"Missouri State","as_":21,"hs":27,"ark":143,"hrk":152,"fbs":true,"pick":"New Mexico State","hit":false,"wp":50,"close":-1.5,"fav":"Missouri State","cl":1.5,"ats":"New Mexico State","atsn":2.5,"ah":false,"dis":true,"big":false},{"id":"401871060","day":"Sat","t":"202611141500","a":"FIU","h":"Delaware","as_":16,"hs":24,"ark":131,"hrk":117,"fbs":true,"pick":"Delaware","hit":true,"wp":65,"close":-4.0,"fav":"Delaware","cl":4.0,"ats":"FIU","atsn":6.0,"ah":false,"dis":false,"big":false},{"id":"401868202","day":"Sat","t":"202611141500","a":"Lindenwood","h":"UT Martin","as_":31,"hs":38,"ark":156,"hrk":210,"fbs":false,"pick":"Lindenwood","hit":false,"wp":75,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868239","day":"Sat","t":"202611141500","a":"Tarleton State","h":"West Florida","as_":31,"hs":17,"ark":109,"hrk":220,"fbs":false,"pick":"Tarleton State","hit":true,"wp":95,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868303","day":"Sat","t":"202611141500","a":"Texas Southern","h":"Alabama A&M","as_":6,"hs":35,"ark":236,"hrk":199,"fbs":false,"pick":"Alabama A&M","hit":true,"wp":79,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868332","day":"Sat","t":"202611141500","a":"Jackson State","h":"Alabama State","as_":13,"hs":20,"ark":211,"hrk":205,"fbs":false,"pick":"Alabama State","hit":true,"wp":59,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868364","day":"Sat","t":"202611141500","a":"Alcorn State","h":"Southern","as_":28,"hs":41,"ark":216,"hrk":202,"fbs":false,"pick":"Southern","hit":true,"wp":64,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868940","day":"Sat","t":"202611141500","a":"Prairie View A&M","h":"Arkansas-Pine Bluff","as_":13,"hs":10,"ark":179,"hrk":180,"fbs":false,"pick":"Arkansas-Pine Bluff","hit":false,"wp":55,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868951","day":"Sat","t":"202611141500","a":"Mississippi Valley State","h":"Florida A&M","as_":13,"hs":16,"ark":261,"hrk":262,"fbs":false,"pick":"Florida A&M","hit":true,"wp":55,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401869148","day":"Sat","t":"202611141500","a":"Nicholls","h":"Incarnate Word","as_":24,"hs":42,"ark":213,"hrk":120,"fbs":false,"pick":"Incarnate Word","hit":true,"wp":95,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856883","day":"Sat","t":"202611141530","a":"Missouri","h":"Georgia","as_":21,"hs":48,"ark":24,"hrk":2,"fbs":true,"pick":"Georgia","hit":true,"wp":89,"close":-16.5,"fav":"Georgia","cl":16.5,"ats":"Georgia","atsn":-13.5,"ah":true,"dis":false,"big":true},{"id":"401858518","day":"Sat","t":"202611141530","a":"USC","h":"Indiana","as_":13,"hs":27,"ark":11,"hrk":3,"fbs":true,"pick":"Indiana","hit":true,"wp":69,"close":-9.5,"fav":"Indiana","cl":9.5,"ats":"Indiana","atsn":-7.0,"ah":true,"dis":false,"big":true},{"id":"401858294","day":"Sat","t":"202611141530","a":"Boston College","h":"Notre Dame","as_":7,"hs":41,"ark":92,"hrk":10,"fbs":true,"pick":"Notre Dame","hit":true,"wp":99,"close":-29.5,"fav":"Notre Dame","cl":29.5,"ats":"Notre Dame","atsn":-31.5,"ah":true,"dis":false,"big":false},{"id":"401858523","day":"Sat","t":"202611141530","a":"Michigan","h":"Oregon","as_":7,"hs":31,"ark":44,"hrk":6,"fbs":true,"pick":"Oregon","hit":true,"wp":93,"close":-10.0,"fav":"Oregon","cl":10.0,"ats":"Oregon","atsn":-10.5,"ah":true,"dis":false,"big":false},{"id":"401856857","day":"Sat","t":"202611141530","a":"Arizona State","h":"UCF","as_":26,"hs":13,"ark":47,"hrk":60,"fbs":true,"pick":"Arizona State","hit":true,"wp":52,"close":-3.5,"fav":"UCF","cl":3.5,"ats":"Arizona State","atsn":3.0,"ah":true,"dis":true,"big":false},{"id":"401858295","day":"Sat","t":"202611141530","a":"Cal","h":"Virginia","as_":7,"hs":36,"ark":107,"hrk":89,"fbs":true,"pick":"Virginia","hit":true,"wp":69,"close":-11.5,"fav":"Virginia","cl":11.5,"ats":"Cal","atsn":12.5,"ah":false,"dis":false,"big":false},{"id":"401862826","day":"Sat","t":"202611141530","a":"FAU","h":"Tulsa","as_":21,"hs":38,"ark":72,"hrk":82,"fbs":true,"pick":"Tulsa","hit":true,"wp":51,"close":-6.5,"fav":"Tulsa","cl":6.5,"ats":"FAU","atsn":5.5,"ah":false,"dis":false,"big":false},{"id":"401864536","day":"Sat","t":"202611141530","a":"Nevada","h":"Northern Illinois","as_":28,"hs":7,"ark":111,"hrk":167,"fbs":true,"pick":"Nevada","hit":true,"wp":79,"close":6.5,"fav":"Nevada","cl":6.5,"ats":"Nevada","atsn":-9.5,"ah":true,"dis":false,"big":false},{"id":"401869952","day":"Sat","t":"202611141530","a":"Georgia Southern","h":"Georgia State","as_":34,"hs":17,"ark":81,"hrk":121,"fbs":true,"pick":"Georgia Southern","hit":true,"wp":74,"close":5.5,"fav":"Georgia Southern","cl":5.5,"ats":"Georgia Southern","atsn":-5.5,"ah":true,"dis":false,"big":false},{"id":"401870752","day":"Sat","t":"202611141530","a":"Jacksonville State","h":"Western Kentucky","as_":24,"hs":34,"ark":83,"hrk":149,"fbs":true,"pick":"Jacksonville State","hit":false,"wp":85,"close":7.5,"fav":"Jacksonville State","cl":7.5,"ats":"Jacksonville State","atsn":-6.5,"ah":false,"dis":false,"big":false},{"id":"401871061","day":"Sat","t":"202611141530","a":"Middle Tennessee State","h":"Liberty","as_":23,"hs":28,"ark":133,"hrk":57,"fbs":true,"pick":"Liberty","hit":true,"wp":94,"close":-22.5,"fav":"Liberty","cl":22.5,"ats":"Liberty","atsn":-20.5,"ah":false,"dis":false,"big":false},{"id":"401868185","day":"Sat","t":"202611141530","a":"Eastern Illinois","h":"Tennessee State","as_":12,"hs":13,"ark":193,"hrk":252,"fbs":false,"pick":"Eastern Illinois","hit":false,"wp":78,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868389","day":"Sat","t":"202611141530","a":"Western Carolina","h":"Samford","as_":17,"hs":12,"ark":183,"hrk":171,"fbs":false,"pick":"Samford","hit":false,"wp":66,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401860916","day":"Sat","t":"202611141600","a":"Fresno State","h":"Texas State","as_":35,"hs":37,"ark":53,"hrk":35,"fbs":true,"pick":"Texas State","hit":true,"wp":76,"close":-11.5,"fav":"Texas State","cl":11.5,"ats":"Texas State","atsn":-7.5,"ah":false,"dis":false,"big":false},{"id":"401868091","day":"Sat","t":"202611141600","a":"Eastern Washington","h":"Utah Tech","as_":31,"hs":28,"ark":194,"hrk":212,"fbs":false,"pick":"Utah Tech","hit":false,"wp":51,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868099","day":"Sat","t":"202611141600","a":"UC Davis","h":"Idaho","as_":28,"hs":24,"ark":165,"hrk":119,"fbs":false,"pick":"Idaho","hit":false,"wp":83,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401868127","day":"Sat","t":"202611141600","a":"Weber State","h":"Northern Arizona","as_":25,"hs":21,"ark":128,"hrk":97,"fbs":false,"pick":"Northern Arizona","hit":false,"wp":77,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401869146","day":"Sat","t":"202611141600","a":"East Texas A&M","h":"Lamar","as_":26,"hs":45,"ark":221,"hrk":95,"fbs":false,"pick":"Lamar","hit":true,"wp":99,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856887","day":"Sat","t":"202611141615","a":"Ole Miss","h":"Oklahoma","as_":17,"hs":24,"ark":22,"hrk":21,"fbs":true,"pick":"Oklahoma","hit":true,"wp":57,"close":-2.5,"fav":"Oklahoma","cl":2.5,"ats":"Oklahoma","atsn":2.5,"ah":true,"dis":true,"big":true},{"id":"401858521","day":"Sat","t":"202611141615","a":"Washington","h":"Michigan State","as_":21,"hs":14,"ark":31,"hrk":37,"fbs":true,"pick":"Michigan State","hit":false,"wp":52,"close":2.5,"fav":"Washington","cl":2.5,"ats":"Michigan State","atsn":3.5,"ah":false,"dis":true,"big":false},{"id":"401856861","day":"Sat","t":"202611141700","a":"Kansas","h":"West Virginia","as_":37,"hs":14,"ark":90,"hrk":46,"fbs":true,"pick":"West Virginia","hit":false,"wp":83,"close":-1.5,"fav":"West Virginia","cl":1.5,"ats":"West Virginia","atsn":-2.5,"ah":false,"dis":false,"big":false},{"id":"401871099","day":"Sat","t":"202611141700","a":"Southern Miss","h":"Louisiana Tech","as_":31,"hs":63,"ark":148,"hrk":56,"fbs":true,"pick":"Louisiana Tech","hit":true,"wp":96,"close":-17.5,"fav":"Louisiana Tech","cl":17.5,"ats":"Louisiana Tech","atsn":-18.5,"ah":true,"dis":false,"big":false},{"id":"401860914","day":"Sat","t":"202611141800","a":"Oregon State","h":"Boise State","as_":41,"hs":46,"ark":69,"hrk":14,"fbs":true,"pick":"Boise State","hit":true,"wp":93,"close":-17.5,"fav":"Boise State","cl":17.5,"ats":"Boise State","atsn":-9.5,"ah":false,"dis":false,"big":false},{"id":"401869928","day":"Sat","t":"202611141800","a":"Appalachian State","h":"Marshall","as_":20,"hs":16,"ark":153,"hrk":129,"fbs":true,"pick":"Marshall","hit":false,"wp":71,"close":-1.5,"fav":"Marshall","cl":1.5,"ats":"Marshall","atsn":2.5,"ah":false,"dis":true,"big":false},{"id":"401868293","day":"Sat","t":"202611141800","a":"Stephen F. Austin","h":"UT Rio Grande Valley","as_":48,"hs":0,"ark":115,"hrk":178,"fbs":false,"pick":"Stephen F. Austin","hit":true,"wp":83,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856884","day":"Sat","t":"202611141815","a":"Florida","h":"Kentucky","as_":21,"hs":14,"ark":49,"hrk":27,"fbs":true,"pick":"Kentucky","hit":false,"wp":80,"close":-3.0,"fav":"Kentucky","cl":3.0,"ats":"Kentucky","atsn":-3.0,"ah":false,"dis":false,"big":false},{"id":"401858298","day":"Sat","t":"202611141900","a":"Louisville","h":"North Carolina","as_":16,"hs":14,"ark":34,"hrk":48,"fbs":true,"pick":"Louisville","hit":true,"wp":62,"close":3.5,"fav":"Louisville","cl":3.5,"ats":"Louisville","atsn":-2.5,"ah":false,"dis":false,"big":false},{"id":"401858524","day":"Sat","t":"202611141900","a":"Minnesota","h":"Penn State","as_":14,"hs":42,"ark":26,"hrk":20,"fbs":true,"pick":"Penn State","hit":true,"wp":61,"close":-12.5,"fav":"Penn State","cl":12.5,"ats":"Minnesota","atsn":7.5,"ah":false,"dis":false,"big":true},{"id":"401864538","day":"Sat","t":"202611141900","a":"San Jose State","h":"Air Force","as_":3,"hs":24,"ark":114,"hrk":73,"fbs":true,"pick":"Air Force","hit":true,"wp":85,"close":-15.5,"fav":"Air Force","cl":15.5,"ats":"Air Force","atsn":-11.5,"ah":true,"dis":false,"big":false},{"id":"401871100","day":"Sat","t":"202611141900","a":"Troy","h":"South Alabama","as_":14,"hs":27,"ark":136,"hrk":130,"fbs":true,"pick":"South Alabama","hit":true,"wp":59,"close":-3.0,"fav":"South Alabama","cl":3.0,"ats":"South Alabama","atsn":-3.0,"ah":true,"dis":false,"big":false},{"id":"401868322","day":"Sat","t":"202611141900","a":"McNeese","h":"SE Louisiana","as_":17,"hs":21,"ark":169,"hrk":195,"fbs":false,"pick":"McNeese","hit":false,"wp":62,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401856885","day":"Sat","t":"202611141930","a":"Texas","h":"LSU","as_":22,"hs":21,"ark":7,"hrk":16,"fbs":true,"pick":"Texas","hit":true,"wp":63,"close":-5.5,"fav":"LSU","cl":5.5,"ats":"Texas","atsn":4.0,"ah":true,"dis":true,"big":true},{"id":"401858519","day":"Sat","t":"202611141930","a":"Purdue","h":"Iowa","as_":7,"hs":28,"ark":75,"hrk":4,"fbs":true,"pick":"Iowa","hit":true,"wp":98,"close":-19.5,"fav":"Iowa","cl":19.5,"ats":"Iowa","atsn":-16.5,"ah":true,"dis":false,"big":false},{"id":"401858299","day":"Sat","t":"202611141930","a":"Stanford","h":"Virginia Tech","as_":40,"hs":22,"ark":88,"hrk":63,"fbs":true,"pick":"Virginia Tech","hit":false,"wp":74,"close":-17.5,"fav":"Virginia Tech","cl":17.5,"ats":"Stanford","atsn":16.5,"ah":true,"dis":false,"big":false},{"id":"401864539","day":"Sat","t":"202611141930","a":"UNLV","h":"New Mexico","as_":21,"hs":17,"ark":99,"hrk":41,"fbs":true,"pick":"New Mexico","hit":false,"wp":91,"close":-19.5,"fav":"New Mexico","cl":19.5,"ats":"New Mexico","atsn":-13.5,"ah":false,"dis":false,"big":false},{"id":"401856882","day":"Sat","t":"202611141945","a":"South Carolina","h":"Arkansas","as_":6,"hs":34,"ark":12,"hrk":66,"fbs":true,"pick":"South Carolina","hit":false,"wp":90,"close":6.5,"fav":"South Carolina","cl":6.5,"ats":"South Carolina","atsn":-8.5,"ah":false,"dis":false,"big":true},{"id":"401862827","day":"Sat","t":"202611142100","a":"North Texas","h":"UTSA","as_":16,"hs":35,"ark":55,"hrk":79,"fbs":true,"pick":"North Texas","hit":false,"wp":57,"close":3.0,"fav":"North Texas","cl":3.0,"ats":"North Texas","atsn":-1.5,"ah":false,"dis":false,"big":false},{"id":"401856863","day":"Sat","t":"202611142130","a":"Texas Tech","h":"Oklahoma State","as_":52,"hs":27,"ark":23,"hrk":33,"fbs":true,"pick":"Texas Tech","hit":true,"wp":51,"close":-4.5,"fav":"Oklahoma State","cl":4.5,"ats":"Texas Tech","atsn":3.0,"ah":true,"dis":true,"big":false},{"id":"401860915","day":"Sat","t":"202611142130","a":"Utah State","h":"San Diego State","as_":13,"hs":30,"ark":45,"hrk":84,"fbs":true,"pick":"Utah State","hit":false,"wp":66,"close":3.0,"fav":"Utah State","cl":3.0,"ats":"Utah State","atsn":-2.5,"ah":false,"dis":false,"big":false},{"id":"401864540","day":"Sat","t":"202611142200","a":"Wyoming","h":"UTEP","as_":27,"hs":15,"ark":65,"hrk":160,"fbs":true,"pick":"Wyoming","hit":true,"wp":94,"close":7.0,"fav":"Wyoming","cl":7.0,"ats":"Wyoming","atsn":-9.5,"ah":true,"dis":false,"big":false},{"id":"401860917","day":"Sat","t":"202611142230","a":"Colorado State","h":"Washington State","as_":7,"hs":73,"ark":103,"hrk":100,"fbs":true,"pick":"Washington State","hit":true,"wp":59,"close":-7.5,"fav":"Washington State","cl":7.5,"ats":"Colorado State","atsn":7.5,"ah":false,"dis":false,"big":false},{"id":"401868109","day":"Sat","t":"202611142230","a":"Idaho State","h":"Montana","as_":30,"hs":38,"ark":154,"hrk":126,"fbs":false,"pick":"Montana","hit":true,"wp":74,"close":null,"fav":null,"cl":null,"ats":null,"atsn":null,"ah":null,"dis":false,"big":false},{"id":"401864537","day":"Sat","t":"202611142300","a":"North Dakota State","h":"Hawaii","as_":21,"hs":13,"ark":74,"hrk":110,"fbs":true,"pick":"North Dakota State","hit":true,"wp":71,"close":8.5,"fav":"North Dakota State","cl":8.5,"ats":"Hawaii","atsn":7.5,"ah":true,"dis":false,"big":false}],"calib":[{"b":"50–60%","n":27,"pred":55,"act":56},{"b":"60–70%","n":28,"pred":66,"act":64},{"b":"70–80%","n":28,"pred":75,"act":64},{"b":"80–90%","n":20,"pred":84,"act":75},{"b":"90–100%","n":26,"pred":93,"act":77}],"top":[{"r":1,"t":"Georgia","was":2,"rt":96.78,"c":"SEC"},{"r":2,"t":"UCLA","was":1,"rt":95.84,"c":"Big Ten"},{"r":3,"t":"Indiana","was":3,"rt":94.49,"c":"Big Ten"},{"r":4,"t":"Texas","was":7,"rt":91.84,"c":"SEC"},{"r":5,"t":"Oregon","was":6,"rt":91.61,"c":"Big Ten"},{"r":6,"t":"Alabama","was":5,"rt":90.91,"c":"SEC"},{"r":7,"t":"Iowa","was":4,"rt":90.88,"c":"Big Ten"},{"r":8,"t":"Tennessee","was":9,"rt":90.28,"c":"SEC"},{"r":9,"t":"Utah","was":8,"rt":89.54,"c":"Big 12"},{"r":10,"t":"Notre Dame","was":10,"rt":88.69,"c":"Independent"},{"r":11,"t":"Wake Forest","was":13,"rt":88.67,"c":"ACC"},{"r":12,"t":"Penn State","was":20,"rt":85.93,"c":"Big Ten"},{"r":13,"t":"Texas Tech","was":23,"rt":85.86,"c":"Big 12"},{"r":14,"t":"Ohio State","was":15,"rt":85.55,"c":"Big Ten"},{"r":15,"t":"USC","was":11,"rt":85.09,"c":"Big Ten"},{"r":16,"t":"Miami","was":17,"rt":84.42,"c":"ACC"},{"r":17,"t":"Oklahoma","was":21,"rt":83.44,"c":"SEC"},{"r":18,"t":"Boise State","was":14,"rt":82.66,"c":"Pac-12"},{"r":19,"t":"Illinois","was":18,"rt":82.66,"c":"Big Ten"},{"r":20,"t":"BYU","was":30,"rt":82.29,"c":"Big 12"},{"r":21,"t":"LSU","was":16,"rt":81.93,"c":"SEC"},{"r":22,"t":"Washington","was":31,"rt":81.51,"c":"Big Ten"},{"r":23,"t":"Nebraska","was":38,"rt":79.4,"c":"Big Ten"},{"r":24,"t":"Louisville","was":34,"rt":78.73,"c":"ACC"},{"r":25,"t":"Missouri","was":24,"rt":78.51,"c":"SEC"}],"risers":[{"t":"Arkansas","was":65,"r":32},{"t":"Colorado","was":78,"r":48},{"t":"Kansas","was":87,"r":57},{"t":"San Diego State","was":82,"r":56},{"t":"Georgia Tech","was":109,"r":84},{"t":"UTSA","was":77,"r":54}],"fallers":[{"t":"West Virginia","was":46,"r":82},{"t":"Clemson","was":43,"r":77},{"t":"Virginia Tech","was":63,"r":92},{"t":"Utah State","was":45,"r":72},{"t":"New Mexico","was":41,"r":68},{"t":"Cincinnati","was":50,"r":76}],"out_top":["South Carolina","Wisconsin","Ole Miss","Houston"],"in_top":["BYU","Washington","Nebraska","Louisville"],"season":[[3,93,26,34,39,1,2,7],[4,91,29,29,28,1,3,5],[5,78,36,18,16,0,4,3],[6,58,46,28,29,0,6,11],[7,70,46,23,33,3,3,7],[8,64,34,43,49,2,6,12],[9,75,32,19,30,2,0,7],[10,78,46,30,32,0,3,10],[11,86,43,32,34,1,6,5]],"headlines":[["good","Went against the market and won","6–5 when it picked the market's underdog, its first winning week doing that since Week 5. All three big-game disagreements came in: Texas won 22–21 at LSU, Oklahoma beat Ole Miss 24–17 and Texas Tech won 52–27 at Oklahoma State."],["good","A strong FBS week","49–18 in FBS-vs-FBS games (73%), up from 34–28 last week. The big games went 9–1 straight up and 6–4 against the spread."],["bad","Near-locks slipped","Picks at 90% or higher went 20–6. Clemson (95%) lost 20–6 at home to Georgia Tech, South Carolina (90%) lost 34–6 at Arkansas and New Mexico (91%) lost to UNLV. Against the spread: 32–34–1."]]};
+const sp=n=>(n>0?"+":"")+Number(n).toFixed(1);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const chip=(v,lab)=>v===true?`<span class="chip w">${lab} &#10003;</span>`:v===false?`<span class="chip l">${lab} &#10007;</span>`:`<span class="chip p">${lab} push</span>`;
+
+document.getElementById("heads").innerHTML=D.headlines.map(([c,t,p])=>`<div class="head ${c}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("");
+
+document.getElementById("games").innerHTML=D.G.filter(g=>g.big).map(g=>{
+  const aw=g.as_>g.hs;
+  return `<div class="gc">
+    <div class="tm">
+      <div class="n ${aw?"":"lose"}"><span class="rk">#${g.ark}</span>${esc(g.a)}</div><div class="s ${aw?"":"lose"}">${g.as_}</div>
+      <div class="n ${aw?"lose":""}"><span class="rk">#${g.hrk}</span>${esc(g.h)}</div><div class="s ${aw?"lose":""}">${g.hs}</div>
+    </div>
+    <div class="ft">
+      <span>Pick <b style="color:var(--ink)">${esc(g.pick)}</b> <span class="meter"><i style="width:${g.wp}%"></i></span>${g.wp}%</span>
+      ${g.dis?'<span class="chip dis">vs market</span>':""}
+      <span class="sp">${chip(g.hit,"SU")}${g.close==null?"":chip(g.ah,"ATS")}</span>
+    </div>
+  </div>`;}).join("");
+
+/* calibration chart: grouped bars, one scale, labels inside bounds */
+(function(){
+  const C=D.calib, W=640,H=220,m={l:40,r:10,t:16,b:40};
+  const bw=(W-m.l-m.r)/C.length, y=v=>m.t+(100-v)/100*(H-m.t-m.b);
+  let s="";
+  for(const v of [0,25,50,75,100]){
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--hair)" stroke-width="1"/>`;
+    s+=`<text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--faint)">${v}%</text>`;
+  }
+  C.forEach((c,i)=>{
+    const x0=m.l+i*bw, w=Math.min(26,bw/3), gap=2, cx=x0+bw/2;
+    s+=`<rect x="${cx-w-gap/2}" y="${y(c.pred)}" width="${w}" height="${y(0)-y(c.pred)}" rx="3" fill="var(--faint)"><title>${c.b}: predicted ${c.pred}%</title></rect>`;
+    s+=`<rect x="${cx+gap/2}" y="${y(c.act)}" width="${w}" height="${y(0)-y(c.act)}" rx="3" fill="var(--turf)"><title>${c.b}: won ${c.act}% (${c.n} games)</title></rect>`;
+    s+=`<text x="${cx+gap/2+w/2}" y="${y(c.act)-5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${c.act}%</text>`;
+    s+=`<text x="${cx}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="var(--muted)">${c.b}</text>`;
+    s+=`<text x="${cx}" y="${H-m.b+31}" text-anchor="middle" font-size="11" fill="var(--faint)">${c.n} games</text>`;
+  });
+  document.getElementById("calsvg").innerHTML=s;
+})();
+
+const mvTxt=(was,now)=>was==null?'<span class="eq">new</span>':was===now?'<span class="eq">&ndash;</span>':was>now?`<span class="up">&uarr;${was-now}</span>`:`<span class="dn">&darr;${now-was}</span>`;
+document.getElementById("top").innerHTML=D.top.map(t=>`<tr><td class="rkn">${t.r}</td><td><b>${esc(t.t)}</b> <span class="cf">${esc(t.c)}</span></td><td class="r">${t.rt==null?"":t.rt.toFixed(2)}</td><td class="r">#${t.was} ${mvTxt(t.was,t.r)}</td></tr>`).join("");
+const mrow=t=>`<div class="mover"><span><b>${esc(t.t)}</b></span><span class="cf">#${t.was} &rarr; <b style="color:var(--ink)">#${t.r}</b> ${mvTxt(t.was,t.r)}</span></div>`;
+document.getElementById("risers").innerHTML=D.risers.map(mrow).join("");
+document.getElementById("fallers").innerHTML=D.fallers.map(mrow).join("");
+document.getElementById("inout").innerHTML=`<b style="color:var(--ink)">Into the top 25:</b> ${D.in_top.map(esc).join(", ")||"none"}<br><b style="color:var(--ink)">Out:</b> ${D.out_top.map(esc).join(", ")||"none"}`;
+
+/* full board */
+const tests={fbs:g=>g.fbs, all:()=>true, miss:g=>!g.hit, dis:g=>g.dis, atsw:g=>g.ah===true, atsl:g=>g.ah===false};
+for(const k of Object.keys(tests)){const n=D.G.filter(tests[k]).length; document.getElementById("f-"+k).insertAdjacentHTML("beforeend",`<span>${n}</span>`);}
+let F="fbs", sortK="t", dir=1;
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  let xs=D.G.filter(tests[F]).filter(g=>!q||g.a.toLowerCase().includes(q)||g.h.toLowerCase().includes(q));
+  xs.sort((a,b)=>(a[sortK]<b[sortK]?-1:a[sortK]>b[sortK]?1:0)*dir);
+  document.getElementById("tb").innerHTML=xs.length?xs.map(g=>{const aw=g.as_>g.hs;
+    return `<tr class="${g.hit?"hit":"miss"}"><td class="cf">${g.day}</td>
+      <td class="fin"><span class="${aw?"w":"l"}">${esc(g.a)} ${g.as_}</span><span class="at">at</span><span class="${aw?"l":"w"}">${esc(g.h)} ${g.hs}</span></td>
+      <td>${esc(g.pick)}${g.dis?' <span class="chip dis">vs mkt</span>':""}</td><td class="r">${g.wp}%</td>
+      <td class="cf">${g.close==null?"&mdash;":`${esc(g.fav)} &minus;${g.cl}`}</td>
+      <td>${g.ats?`${esc(g.ats)} ${sp(g.atsn)}`:'<span class="cf">no line</span>'}</td>
+      <td>${chip(g.hit,"SU")} ${g.close==null?"":chip(g.ah,"ATS")}</td></tr>`;}).join(""):`<tr><td colspan="7" class="empty">No games match.</td></tr>`;
+}
+for(const k of Object.keys(tests)) document.getElementById("f-"+k).addEventListener("click",()=>{F=k;for(const j of Object.keys(tests))document.getElementById("f-"+j).setAttribute("aria-pressed",String(j===k));render();});
+document.getElementById("q").addEventListener("input",render);
+document.querySelectorAll("th.sortable").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k; dir=(k===sortK)?-dir:(k==="wp"?-1:1); sortK=k; render();}));
+render();
+
+/* season table */
+let tsw=0,tsl=0,taw=0,tal=0,tap=0,tdw=0,tdl=0;
+document.getElementById("season").innerHTML=D.season.map(([w,sw,sl,aw,al,ap,dw,dl])=>{tsw+=sw;tsl+=sl;taw+=aw;tal+=al;tap+=ap;tdw+=dw;tdl+=dl;
+  return `<tr><td>Week ${w}</td><td>${sw}&ndash;${sl}</td><td>${Math.round(100*sw/(sw+sl))}%</td><td>${aw}&ndash;${al}${ap?"&ndash;"+ap:""}</td><td>${dw}&ndash;${dl}</td></tr>`;}).join("")
+  +`<tr class="tot"><td>Season</td><td>${tsw}&ndash;${tsl}</td><td>${Math.round(100*tsw/(tsw+tsl))}%</td><td>${taw}&ndash;${tal}&ndash;${tap}</td><td>${tdw}&ndash;${tdl}</td></tr>`;
+</script>

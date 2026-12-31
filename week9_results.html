@@ -1,0 +1,246 @@
+<title>Week 9 Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root{
+    --ground:#eceeec; --surface:#ffffff; --surface-2:#f5f7f5; --rail:#e2e6e3;
+    --ink:#111614; --muted:#586460; --faint:#8a948f;
+    --hair:#dde2df; --hair-hard:#c8d0cb;
+    --turf:#1f5d43; --turf-soft:#e3efe8; --turf-line:#b9d8c8;
+    --chalk:#9a6b12; --chalk-soft:#f6eeda; --chalk-line:#e6d3a6;
+    --clay:#a8432a; --clay-soft:#f7e6e0; --clay-line:#e8c7bb;
+    --shadow:0 1px 1px rgba(17,22,20,.04), 0 8px 22px rgba(17,22,20,.07);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1c2320;
+    --ink:#e8ede9; --muted:#96a39d; --faint:#6a7772;
+    --hair:#232b27; --hair-hard:#323c37;
+    --turf:#59b189; --turf-soft:#12251c; --turf-line:#1f4433;
+    --chalk:#d6a74a; --chalk-soft:#241d10; --chalk-line:#413318;
+    --clay:#dd7d5f; --clay-soft:#27150f; --clay-line:#452219;
+    --shadow:0 1px 1px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1c2320;
+    --ink:#e8ede9; --muted:#96a39d; --faint:#6a7772;
+    --hair:#232b27; --hair-hard:#323c37;
+    --turf:#59b189; --turf-soft:#12251c; --turf-line:#1f4433;
+    --chalk:#d6a74a; --chalk-soft:#241d10; --chalk-line:#413318;
+    --clay:#dd7d5f; --clay-soft:#27150f; --clay-line:#452219;
+    --shadow:0 1px 1px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Source Sans 3",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding-block:30px 72px;padding-left:18px;padding-right:18px}
+  .num{font-variant-numeric:tabular-nums}
+  h1,h2,h3,.cond{font-family:"Barlow Condensed","Source Sans 3",sans-serif;font-weight:700;letter-spacing:.01em}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--turf);font-weight:700;margin:0 0 6px;
+    font-family:"Source Sans 3",sans-serif}
+  h1{font-size:clamp(34px,6vw,52px);line-height:.98;margin:0;text-transform:uppercase}
+  .sub{margin:12px 0 0;color:var(--muted);max-width:64ch}
+  .sub b{color:var(--ink)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  .stat{flex:1 1 130px;background:var(--surface);border:1px solid var(--hair);border-radius:4px;padding:11px 13px}
+  .stat .k{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .stat .v{font-family:"Barlow Condensed",sans-serif;font-size:29px;line-height:1.08;margin-top:1px;font-variant-numeric:tabular-nums}
+  .stat.play .v{color:var(--turf)} .stat.fade .v{color:var(--clay)} .stat.up .v{color:var(--chalk)}
+
+  h2{font-size:23px;text-transform:uppercase;margin:38px 0 3px;letter-spacing:.02em}
+  .lede{color:var(--muted);margin:0 0 16px;max-width:66ch;font-size:14.5px}
+
+  .bets{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+  .bet{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--turf);border-radius:3px;
+    padding:12px 14px;box-shadow:var(--shadow)}
+  .bet .pick{font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .bet .vs{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .bet .why{font-size:12.5px;color:var(--faint);margin-top:7px;border-top:1px dashed var(--hair);padding-top:6px;font-variant-numeric:tabular-nums}
+
+  .controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px}
+  .controls button{font:600 12.5px/1 "Source Sans 3",sans-serif;color:var(--muted);background:var(--surface);
+    border:1px solid var(--hair-hard);border-radius:3px;padding:7px 11px;cursor:pointer}
+  .controls button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .controls button:focus-visible{outline:2px solid var(--turf);outline-offset:2px}
+
+  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--hair);border-radius:4px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px}
+  thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:700 10.5px/1.5 "Source Sans 3",sans-serif;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--faint);padding:9px 10px;border-bottom:1px solid var(--hair-hard);white-space:nowrap}
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:middle;font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:none}
+  tr.daybreak td{background:var(--rail);font:700 11px/1.4 "Source Sans 3",sans-serif;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted);padding:6px 10px}
+  .game{font-weight:600;white-space:nowrap}
+  .game .at{color:var(--faint);font-weight:400;margin:0 5px}
+  .rk{color:var(--faint);font-size:11.5px;font-weight:400}
+  .t-time{color:var(--faint);font-size:12px;white-space:nowrap}
+  .lines{white-space:nowrap;color:var(--muted);font-size:13.5px}
+  .lines b{color:var(--ink);font-weight:600}
+  .pickcell{white-space:nowrap;font-weight:600}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--faint)}
+  .dot.up{background:var(--chalk)}
+  .badge{display:inline-block;font:700 10.5px/1 "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;
+    padding:4px 7px;border-radius:2px;border:1px solid;white-space:nowrap}
+  .b-play{color:var(--turf);background:var(--turf-soft);border-color:var(--turf-line)}
+  .b-fade{color:var(--clay);background:var(--clay-soft);border-color:var(--clay-line)}
+  .b-pass{color:var(--muted);background:var(--surface-2);border-color:var(--hair-hard)}
+  .b-noline{color:var(--faint);background:transparent;border-color:var(--hair)}
+  tr.isbest td{background:var(--turf-soft)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;font-size:13px;color:var(--muted)}
+  .legend span b{color:var(--ink)}
+  .note{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--chalk);border-radius:3px;
+    padding:14px 16px;margin:26px 0 0;color:var(--muted);box-shadow:var(--shadow)}
+  .note b{color:var(--ink)}
+  footer{margin-top:24px;color:var(--faint);font-size:12.5px;line-height:1.65}
+  @media (max-width:520px){ .stat{flex-basis:calc(50% - 5px)} }
+
+  .res-w{color:var(--turf);font-weight:700} .res-l{color:var(--clay);font-weight:700} .res-p{color:var(--muted);font-weight:700}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:4px;padding:14px 16px;box-shadow:var(--shadow)}
+  .card h3{font-family:"Barlow Condensed",sans-serif;font-size:18px;text-transform:uppercase;margin:0 0 2px;letter-spacing:.02em}
+  .card .big{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+  .card p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .card.good .big{color:var(--turf)} .card.bad .big{color:var(--clay)}
+  .final{white-space:nowrap;font-weight:600}
+  .final .w{font-weight:700;color:var(--ink)} .final .l{color:var(--muted);font-weight:400}
+  .mv-up{color:var(--turf);font-weight:700} .mv-dn{color:var(--clay);font-weight:700} .mv-0{color:var(--faint)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+  .mini td{padding:7px 10px}
+  table.mini{min-width:0}
+  .rankwrap table{min-width:520px}
+
+  .b-blowout{color:var(--chalk);background:var(--chalk-soft);border-color:var(--chalk-line)}
+  .season{margin-top:12px}
+  .season td:first-child{white-space:nowrap}
+
+  .wpc{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  .calib td{text-align:right} .calib td:first-child,.calib th:first-child{text-align:left}
+  .calib th{text-align:right}
+  .bigfig{font-family:"Barlow Condensed",sans-serif;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+  .compress{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;margin:8px 0 4px}
+  .compress div{min-width:120px}
+  .compress .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700}
+
+  .cmp td{text-align:right;font-variant-numeric:tabular-nums} .cmp td:first-child,.cmp th:first-child{text-align:left}
+  .cmp th{text-align:right}
+  .chg{font-size:11px;font-weight:700;color:var(--chalk);margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">cfb ranker &middot; results</p>
+    <h1>Week 9 report</h1>
+    <p class="sub">The 107 games on the <b>Week&nbsp;9 card</b> (published Oct&nbsp;29, Friday and Saturday games), graded
+      straight up on the final score and against DraftKings' <b>closing</b> line. The seven games played before the card was
+      made aren't graded. <b>Rankings have not been re-run</b> &mdash; ranks shown are pre-Week&nbsp;9.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Straight up</div><div class="v">75&ndash;32</div></div>
+    <div class="stat"><div class="k">FBS vs FBS</div><div class="v">34&ndash;16</div></div>
+    <div class="stat fade"><div class="k">Against the close</div><div class="v">19&ndash;30&ndash;2</div></div>
+    <div class="stat fade"><div class="k">Disagreed w/ market</div><div class="v">0&ndash;7</div></div>
+    <div class="stat"><div class="k">Market favorites won</div><div class="v">41 / 51</div></div>
+  </div>
+
+  <h2>What the week says</h2>
+  <p class="lede">A favorites' week. The model picked winners about as well as its odds said it would &mdash; but every time it
+    went against the market, the market was right.</p>
+  <div class="split">
+    <div class="card"><h3>Close to its odds</h3><div class="big">75 vs 79</div>
+      <p>Wins versus what the model's probabilities expected, the closest it's been in four weeks. FCS-vs-FCS games went
+        41&ndash;16.</p></div>
+    <div class="card bad"><h3>Favorites ran the table</h3><div class="big">41 / 51</div>
+      <p>Market favorites won 41 of 51 lined games, more than the 37 or 38 their lines implied. Simply taking every favorite
+        beat the model's picks on those games, 41 to 34.</p></div>
+    <div class="card bad"><h3>Against the spread</h3><div class="big">39%</div>
+      <p>19&ndash;30&ndash;2, the worst week of the season. The model's average miss on FBS games was 14.6 points to the market's
+        12.1 &mdash; its widest gap yet.</p></div>
+    <div class="card bad"><h3>Disagreements</h3><div class="big">0&ndash;7</div>
+      <p>Arizona, Wisconsin, Northwestern, UCF, Purdue, Army and UL Monroe all lost. Wisconsin was shut out 30&ndash;0 at Iowa;
+        Baylor beat UCF 41&ndash;9. Season: 24&ndash;52.</p></div>
+  </div>
+
+  <div class="note"><b>The upset: USC 30, Ohio State 18.</b> The model's most confident big-game pick (88%, Ohio State by 17)
+    and the market's too (Ohio State by 6.5). The #1 team lost by 12 on the road. Ohio State will drop when the rankings are
+    re-run; how far depends on the schedule-strength recalculation.</div>
+
+  <h2>The big games</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Final</th><th>Pick</th><th>Win %</th><th>Close</th><th>Spread side</th><th>Result</th></tr></thead>
+      <tbody id="marquee"></tbody>
+    </table>
+  </div>
+  <p class="lede" style="margin-top:12px">3&ndash;6 straight up and 3&ndash;6 against the spread. The three wins came where the
+    model agreed with the market: Indiana, Georgia and Ole&nbsp;Miss. Of the five biggest spread disagreements on the card,
+    UCLA and Wake Forest covered; UCF, Purdue and Arizona lost.</p>
+
+  <h2>The trend worth watching</h2>
+  <div class="note" style="border-left-color:var(--clay)"><b>The model is falling further behind the market as the season goes
+    on.</b> Its average miss on FBS games, minus the market's, by week: 0.8 (Week&nbsp;4), 0.3 (Week&nbsp;5), 1.7, 2.1, 1.3 and now
+    2.5. Early in the year the roster ratings carried it; now the market is pricing in things the model can't see &mdash;
+    injuries, quarterback changes, how teams are actually playing week to week. Re-running the season replay through Week&nbsp;9
+    would show whether giving recent results more weight would close some of that gap.</div>
+
+  <h2>Every game</h2>
+  <div class="controls">
+    <button id="f-fbs" aria-pressed="true">FBS games</button>
+    <button id="f-all" aria-pressed="false">All 107</button>
+    <button id="f-miss" aria-pressed="false">Straight-up misses</button>
+    <button id="f-up" aria-pressed="false">Disagreed w/ market</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Final</th><th>Pick</th><th>Win %</th><th>Close</th><th>Spread side</th><th>Result</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+  </div>
+
+  <h2>The cards so far</h2>
+  <div class="tablewrap season">
+    <table>
+      <thead><tr><th></th><th>Wk 3</th><th>Wk 4</th><th>Wk 5</th><th>Wk 6</th><th>Wk 7</th><th>Wk 8</th><th>Wk 9</th><th>Combined</th></tr></thead>
+      <tbody>
+        <tr><td><b>Straight up</b></td><td>93&ndash;26</td><td>91&ndash;29</td><td>78&ndash;36</td><td>58&ndash;46</td><td>70&ndash;46</td><td>64&ndash;34</td><td>75&ndash;32</td><td><b>529&ndash;249</b> (68%)</td></tr>
+        <tr><td><b>Against the spread</b></td><td>34&ndash;39&ndash;1</td><td>29&ndash;28&ndash;1</td><td>18&ndash;16</td><td>28&ndash;29</td><td>23&ndash;33&ndash;3</td><td>43&ndash;49&ndash;2</td><td>19&ndash;30&ndash;2</td><td><b>194&ndash;224&ndash;9</b></td></tr>
+        <tr><td><b>Disagreed w/ market</b></td><td>2&ndash;7</td><td>3&ndash;5</td><td>4&ndash;3</td><td>6&ndash;11</td><td>3&ndash;7</td><td>6&ndash;12</td><td>0&ndash;7</td><td><b>24&ndash;52</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Scores and closing lines: ESPN / DraftKings. Card: Week&nbsp;9, generated Oct&nbsp;29 from rankings after Week&nbsp;8
+    (talent .55 / schedule .35; EA rosters of Oct&nbsp;24). Rankings not yet re-run with these results. Not betting advice.</footer>
+</div>
+<script>
+const G=[{"day":"Fri Oct 30","away":"Tulane","home":"Charlotte","as_":38,"hs":31,"ark":102,"hrk":139,"fbs":true,"su":"Tulane","suhit":true,"wp":71,"close":8.5,"ats":"Charlotte","atsn":8.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Tulane","ssuhit":true,"changed":false},{"day":"Fri Oct 30","away":"Harvard","home":"Dartmouth","as_":14,"hs":24,"ark":151,"hrk":212,"fbs":false,"su":"Harvard","suhit":false,"wp":79,"close":9.5,"ats":"Harvard","atsn":-9.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Harvard","ssuhit":false,"changed":false},{"day":"Fri Oct 30","away":"Baylor","home":"UCF","as_":41,"hs":9,"ark":66,"hrk":41,"fbs":true,"su":"UCF","suhit":false,"wp":76,"close":2.5,"ats":"UCF","atsn":1.5,"atshit":false,"dis":true,"upset":true,"marquee":false,"ssu":"UCF","ssuhit":false,"changed":false},{"day":"Fri Oct 30","away":"Kent State","home":"Sacramento State","as_":10,"hs":31,"ark":131,"hrk":174,"fbs":true,"su":"Kent State","suhit":false,"wp":71,"close":7.5,"ats":"Kent State","atsn":-7.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Kent State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Notre Dame","home":"Navy","as_":35,"hs":13,"ark":7,"hrk":118,"fbs":true,"su":"Notre Dame","suhit":true,"wp":99,"close":30.5,"ats":"Notre Dame","atsn":-30.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Notre Dame","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Arizona","home":"Texas Tech","as_":26,"hs":34,"ark":13,"hrk":37,"fbs":true,"su":"Arizona","suhit":false,"wp":69,"close":-4.0,"ats":"Arizona","atsn":3.5,"atshit":false,"dis":true,"upset":true,"marquee":true,"ssu":"Arizona","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"SMU","home":"Syracuse","as_":27,"hs":30,"ark":38,"hrk":70,"fbs":true,"su":"SMU","suhit":false,"wp":71,"close":8.5,"ats":"Syracuse","atsn":10.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"SMU","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Wisconsin","home":"Iowa","as_":0,"hs":30,"ark":6,"hrk":23,"fbs":true,"su":"Wisconsin","suhit":false,"wp":62,"close":-2.5,"ats":"Wisconsin","atsn":2.5,"atshit":false,"dis":false,"upset":true,"marquee":true,"ssu":"Wisconsin","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Cal","home":"NC State","as_":10,"hs":31,"ark":93,"hrk":94,"fbs":true,"su":"NC State","suhit":true,"wp":57,"close":-9.5,"ats":"Cal","atsn":7.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"NC State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Boston College","home":"Duke","as_":2,"hs":47,"ark":49,"hrk":53,"fbs":true,"su":"Duke","suhit":true,"wp":51,"close":-7.0,"ats":"Boston College","atsn":7.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Duke","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Illinois","home":"Maryland","as_":20,"hs":17,"ark":30,"hrk":73,"fbs":true,"su":"Illinois","suhit":true,"wp":82,"close":3.0,"ats":"Illinois","atsn":-2.5,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Illinois","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"UAB","home":"USF","as_":10,"hs":30,"ark":96,"hrk":86,"fbs":true,"su":"USF","suhit":true,"wp":62,"close":-7.5,"ats":"UAB","atsn":7.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"USF","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Bowling Green","home":"Western Michigan","as_":10,"hs":23,"ark":134,"hrk":74,"fbs":true,"su":"Western Michigan","suhit":true,"wp":89,"close":-14.0,"ats":"Western Michigan","atsn":-13.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Western Michigan","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Campbell","home":"UAlbany","as_":35,"hs":45,"ark":166,"hrk":154,"fbs":false,"su":"UAlbany","suhit":true,"wp":62,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"UAlbany","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Maine","home":"Rhode Island","as_":13,"hs":14,"ark":259,"hrk":208,"fbs":false,"su":"Rhode Island","suhit":true,"wp":87,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Rhode Island","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Sacred Heart","home":"Stony Brook","as_":32,"hs":31,"ark":224,"hrk":183,"fbs":false,"su":"Stony Brook","suhit":false,"wp":80,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Stony Brook","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Pennsylvania","home":"Brown","as_":17,"hs":36,"ark":240,"hrk":204,"fbs":false,"su":"Brown","suhit":true,"wp":76,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Brown","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Yale","home":"Columbia","as_":26,"hs":8,"ark":248,"hrk":252,"fbs":false,"su":"Columbia","suhit":false,"wp":55,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Columbia","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Cornell","home":"Princeton","as_":20,"hs":21,"ark":225,"hrk":197,"fbs":false,"su":"Princeton","suhit":true,"wp":72,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Princeton","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"North Dakota","home":"Youngstown State","as_":28,"hs":31,"ark":101,"hrk":64,"fbs":false,"su":"Youngstown State","suhit":true,"wp":78,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Youngstown State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Robert Morris","home":"Central Connecticut","as_":14,"hs":49,"ark":190,"hrk":145,"fbs":false,"su":"Central Connecticut","suhit":true,"wp":83,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Central Connecticut","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Mercyhurst","home":"Stonehill","as_":28,"hs":34,"ark":223,"hrk":188,"fbs":false,"su":"Stonehill","suhit":true,"wp":78,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Stonehill","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Wagner","home":"Merrimack","as_":14,"hs":19,"ark":249,"hrk":243,"fbs":false,"su":"Merrimack","suhit":true,"wp":62,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Merrimack","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Bucknell","home":"Lehigh","as_":30,"hs":31,"ark":266,"hrk":205,"fbs":false,"su":"Lehigh","suhit":true,"wp":97,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Lehigh","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Duquesne","home":"New Haven","as_":41,"hs":14,"ark":175,"hrk":217,"fbs":false,"su":"Duquesne","suhit":true,"wp":70,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Duquesne","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Michigan","home":"Rutgers","as_":28,"hs":21,"ark":34,"hrk":54,"fbs":true,"su":"Michigan","suhit":true,"wp":69,"close":16.5,"ats":"Rutgers","atsn":15.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Michigan","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Villanova","home":"Lafayette","as_":44,"hs":21,"ark":185,"hrk":238,"fbs":false,"su":"Villanova","suhit":true,"wp":74,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Villanova","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Auburn","home":"Ole Miss","as_":15,"hs":45,"ark":35,"hrk":16,"fbs":true,"su":"Ole Miss","suhit":true,"wp":75,"close":-10.5,"ats":"Auburn","atsn":12.5,"atshit":false,"dis":false,"upset":false,"marquee":true,"ssu":"Ole Miss","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Marshall","home":"Old Dominion","as_":36,"hs":23,"ark":127,"hrk":153,"fbs":true,"su":"Marshall","suhit":true,"wp":64,"close":3.0,"ats":"Marshall","atsn":-3.0,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Marshall","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Bryant","home":"Monmouth","as_":21,"hs":34,"ark":233,"hrk":165,"fbs":false,"su":"Monmouth","suhit":true,"wp":90,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Monmouth","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Elon","home":"North Carolina A&T","as_":10,"hs":13,"ark":228,"hrk":209,"fbs":false,"su":"North Carolina A&T","suhit":true,"wp":68,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"North Carolina A&T","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Hampton","home":"Towson","as_":13,"hs":44,"ark":264,"hrk":231,"fbs":false,"su":"Towson","suhit":true,"wp":85,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Towson","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"William & Mary","home":"Colgate","as_":0,"hs":37,"ark":260,"hrk":251,"fbs":false,"su":"Colgate","suhit":true,"wp":71,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Colgate","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Richmond","home":"Holy Cross","as_":14,"hs":33,"ark":220,"hrk":229,"fbs":false,"su":"Richmond","suhit":false,"wp":50,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Richmond","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Butler","home":"Presbyterian","as_":27,"hs":10,"ark":180,"hrk":235,"fbs":false,"su":"Butler","suhit":true,"wp":76,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Butler","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Dayton","home":"Stetson","as_":44,"hs":34,"ark":167,"hrk":265,"fbs":false,"su":"Dayton","suhit":true,"wp":96,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Dayton","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Drake","home":"Morehead State","as_":45,"hs":35,"ark":239,"hrk":258,"fbs":false,"su":"Drake","suhit":true,"wp":60,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Drake","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"VMI","home":"Chattanooga","as_":10,"hs":24,"ark":261,"hrk":155,"fbs":false,"su":"Chattanooga","suhit":true,"wp":98,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Chattanooga","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Kansas State","home":"Colorado","as_":24,"hs":27,"ark":69,"hrk":75,"fbs":true,"su":"Colorado","suhit":true,"wp":55,"close":-3.0,"ats":"Colorado","atsn":-1.5,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Colorado","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Coastal Carolina","home":"Georgia State","as_":31,"hs":20,"ark":158,"hrk":122,"fbs":true,"su":"Georgia State","suhit":false,"wp":80,"close":-3.5,"ats":"Georgia State","atsn":-5.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Georgia State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Murray State","home":"Illinois State","as_":14,"hs":35,"ark":200,"hrk":116,"fbs":false,"su":"Illinois State","suhit":true,"wp":97,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Illinois State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Indiana State","home":"Northern Iowa","as_":23,"hs":45,"ark":168,"hrk":135,"fbs":false,"su":"Northern Iowa","suhit":true,"wp":75,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Northern Iowa","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Howard","home":"North Carolina Central","as_":0,"hs":34,"ark":219,"hrk":242,"fbs":false,"su":"Howard","suhit":false,"wp":58,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Howard","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Western Illinois","home":"Charleston Southern","as_":42,"hs":35,"ark":172,"hrk":179,"fbs":false,"su":"Charleston Southern","suhit":false,"wp":53,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Charleston Southern","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Gardner-Webb","home":"Southeast Missouri State","as_":34,"hs":10,"ark":201,"hrk":159,"fbs":false,"su":"Southeast Missouri State","suhit":false,"wp":83,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Southeast Missouri State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Tennessee State","home":"Lindenwood","as_":0,"hs":27,"ark":232,"hrk":186,"fbs":false,"su":"Lindenwood","suhit":true,"wp":81,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Lindenwood","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Davidson","home":"St. Thomas (MN)","as_":7,"hs":35,"ark":256,"hrk":177,"fbs":false,"su":"St. Thomas (MN)","suhit":true,"wp":95,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"St. Thomas (MN)","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Western Carolina","home":"Furman","as_":27,"hs":26,"ark":210,"hrk":245,"fbs":false,"su":"Western Carolina","suhit":true,"wp":64,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Western Carolina","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Northwestern State","home":"Incarnate Word","as_":14,"hs":66,"ark":253,"hrk":130,"fbs":false,"su":"Incarnate Word","suhit":true,"wp":99,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Incarnate Word","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Connecticut","home":"Air Force","as_":26,"hs":35,"ark":95,"hrk":88,"fbs":true,"su":"Air Force","suhit":true,"wp":58,"close":-2.5,"ats":"Air Force","atsn":-1.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Air Force","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Temple","home":"East Carolina","as_":9,"hs":17,"ark":152,"hrk":123,"fbs":true,"su":"East Carolina","suhit":true,"wp":78,"close":-4.0,"ats":"East Carolina","atsn":-4.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"East Carolina","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Louisiana Tech","home":"South Alabama","as_":35,"hs":20,"ark":76,"hrk":120,"fbs":true,"su":"Louisiana Tech","suhit":true,"wp":72,"close":6.0,"ats":"Louisiana Tech","atsn":-5.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Louisiana Tech","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Delaware State","home":"Norfolk State","as_":36,"hs":33,"ark":263,"hrk":198,"fbs":false,"su":"Norfolk State","suhit":false,"wp":89,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Norfolk State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Cal Poly","home":"Montana State","as_":7,"hs":61,"ark":227,"hrk":108,"fbs":false,"su":"Montana State","suhit":true,"wp":99,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Montana State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Idaho State","home":"Utah Tech","as_":34,"hs":27,"ark":161,"hrk":195,"fbs":false,"su":"Idaho State","suhit":true,"wp":70,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Idaho State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Northern Arizona","home":"Southern Utah","as_":34,"hs":27,"ark":104,"hrk":157,"fbs":false,"su":"Northern Arizona","suhit":true,"wp":79,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Northern Arizona","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"UC Davis","home":"Weber State","as_":14,"hs":38,"ark":144,"hrk":146,"fbs":false,"su":"Weber State","suhit":true,"wp":55,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Weber State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Eastern Illinois","home":"UT Martin","as_":45,"hs":16,"ark":207,"hrk":196,"fbs":false,"su":"UT Martin","suhit":false,"wp":63,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"UT Martin","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Houston Christian","home":"Stephen F. Austin","as_":6,"hs":37,"ark":176,"hrk":103,"fbs":false,"su":"Stephen F. Austin","suhit":true,"wp":93,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Stephen F. Austin","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Alcorn State","home":"Mississippi Valley State","as_":52,"hs":17,"ark":244,"hrk":247,"fbs":false,"su":"Mississippi Valley State","suhit":false,"wp":54,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Mississippi Valley State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"The Citadel","home":"Mercer","as_":19,"hs":28,"ark":226,"hrk":148,"fbs":false,"su":"Mercer","suhit":true,"wp":92,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Mercer","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Bethune-Cookman","home":"Arkansas-Pine Bluff","as_":21,"hs":63,"ark":192,"hrk":214,"fbs":false,"su":"Bethune-Cookman","suhit":false,"wp":56,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Bethune-Cookman","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Southern","home":"Florida A&M","as_":42,"hs":14,"ark":250,"hrk":254,"fbs":false,"su":"Florida A&M","suhit":false,"wp":50,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Florida A&M","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Nicholls","home":"McNeese","as_":3,"hs":16,"ark":203,"hrk":199,"fbs":false,"su":"McNeese","suhit":true,"wp":59,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"McNeese","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Stanford","home":"Louisville","as_":24,"hs":52,"ark":82,"hrk":42,"fbs":true,"su":"Louisville","suhit":true,"wp":81,"close":-22.5,"ats":"Stanford","atsn":22.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Louisville","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Florida","home":"Georgia","as_":8,"hs":27,"ark":33,"hrk":8,"fbs":true,"su":"Georgia","suhit":true,"wp":72,"close":-11.5,"ats":"Florida","atsn":12.5,"atshit":false,"dis":false,"upset":false,"marquee":true,"ssu":"Georgia","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Minnesota","home":"Indiana","as_":16,"hs":23,"ark":24,"hrk":3,"fbs":true,"su":"Indiana","suhit":true,"wp":82,"close":-20.5,"ats":"Minnesota","atsn":20.5,"atshit":true,"dis":false,"upset":false,"marquee":true,"ssu":"Indiana","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Arizona State","home":"BYU","as_":20,"hs":27,"ark":55,"hrk":32,"fbs":true,"su":"BYU","suhit":true,"wp":82,"close":-17.5,"ats":"Arizona State","atsn":16.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"BYU","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Northwestern","home":"Oregon","as_":26,"hs":34,"ark":5,"hrk":25,"fbs":true,"su":"Northwestern","suhit":false,"wp":65,"close":-4.0,"ats":"Northwestern","atsn":3.5,"atshit":false,"dis":false,"upset":true,"marquee":true,"ssu":"Northwestern","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Kansas","home":"TCU","as_":16,"hs":22,"ark":63,"hrk":68,"fbs":true,"su":"TCU","suhit":true,"wp":55,"close":-6.5,"ats":"Kansas","atsn":6.0,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"TCU","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Colorado State","home":"Utah State","as_":14,"hs":31,"ark":87,"hrk":77,"fbs":true,"su":"Utah State","suhit":true,"wp":66,"close":-9.5,"ats":"Colorado State","atsn":6.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Utah State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"UTEP","home":"North Dakota State","as_":7,"hs":31,"ark":156,"hrk":72,"fbs":true,"su":"North Dakota State","suhit":true,"wp":95,"close":-23.5,"ats":"UTEP","atsn":24.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"North Dakota State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"FIU","home":"Liberty","as_":10,"hs":49,"ark":133,"hrk":62,"fbs":true,"su":"Liberty","suhit":true,"wp":92,"close":-13.5,"ats":"Liberty","atsn":-14.0,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Liberty","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Southern Miss","home":"UL Monroe","as_":35,"hs":21,"ark":136,"hrk":142,"fbs":true,"su":"UL Monroe","suhit":false,"wp":53,"close":3.5,"ats":"UL Monroe","atsn":3.5,"atshit":false,"dis":false,"upset":true,"marquee":false,"ssu":"UL Monroe","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Alabama State","home":"Alabama A&M","as_":28,"hs":31,"ark":213,"hrk":173,"fbs":false,"su":"Alabama A&M","suhit":true,"wp":76,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Alabama A&M","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Tennessee Tech","home":"East Tennessee State","as_":24,"hs":17,"ark":160,"hrk":149,"fbs":false,"su":"East Tennessee State","suhit":false,"wp":60,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"East Tennessee State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Utah","home":"Cincinnati","as_":49,"hs":25,"ark":11,"hrk":43,"fbs":true,"su":"Utah","suhit":true,"wp":78,"close":7.0,"ats":"Utah","atsn":-7.0,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Utah","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Virginia","home":"Wake Forest","as_":7,"hs":51,"ark":92,"hrk":17,"fbs":true,"su":"Wake Forest","suhit":true,"wp":97,"close":-13.5,"ats":"Wake Forest","atsn":-12.5,"atshit":true,"dis":true,"upset":false,"marquee":false,"ssu":"Wake Forest","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"New Mexico","home":"San Jose State","as_":21,"hs":16,"ark":47,"hrk":125,"fbs":true,"su":"New Mexico","suhit":true,"wp":88,"close":15.5,"ats":"New Mexico","atsn":-14.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"New Mexico","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"South Dakota","home":"South Dakota State","as_":21,"hs":31,"ark":84,"hrk":91,"fbs":false,"su":"South Dakota State","suhit":true,"wp":52,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"South Dakota State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"West Georgia","home":"Abilene Christian","as_":0,"hs":59,"ark":246,"hrk":150,"fbs":false,"su":"Abilene Christian","suhit":true,"wp":96,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Abilene Christian","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Montana","home":"Eastern Washington","as_":42,"hs":33,"ark":137,"hrk":182,"fbs":false,"su":"Montana","suhit":true,"wp":72,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Montana","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Idaho","home":"Portland State","as_":38,"hs":14,"ark":140,"hrk":189,"fbs":false,"su":"Idaho","suhit":true,"wp":76,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Idaho","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Marist","home":"San Diego","as_":40,"hs":41,"ark":237,"hrk":191,"fbs":false,"su":"San Diego","suhit":true,"wp":80,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"San Diego","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"SE Louisiana","home":"East Texas A&M","as_":7,"hs":10,"ark":164,"hrk":234,"fbs":false,"su":"SE Louisiana","suhit":false,"wp":83,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"SE Louisiana","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Nevada","home":"UCLA","as_":0,"hs":27,"ark":100,"hrk":2,"fbs":true,"su":"UCLA","suhit":true,"wp":100,"close":-22.5,"ats":"UCLA","atsn":-22.5,"atshit":true,"dis":true,"upset":false,"marquee":false,"ssu":"UCLA","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"South Carolina","home":"Oklahoma","as_":42,"hs":25,"ark":19,"hrk":22,"fbs":true,"su":"Oklahoma","suhit":false,"wp":54,"close":-3.5,"ats":"South Carolina","atsn":3.5,"atshit":true,"dis":false,"upset":false,"marquee":true,"ssu":"Oklahoma","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Purdue","home":"Penn State","as_":17,"hs":31,"ark":36,"hrk":46,"fbs":true,"su":"Purdue","suhit":false,"wp":55,"close":-10.0,"ats":"Purdue","atsn":10.0,"atshit":false,"dis":true,"upset":true,"marquee":false,"ssu":"Purdue","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"North Alabama","home":"Central Arkansas","as_":14,"hs":9,"ark":187,"hrk":221,"fbs":false,"su":"North Alabama","suhit":true,"wp":63,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"North Alabama","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Appalachian State","home":"Georgia Southern","as_":3,"hs":19,"ark":109,"hrk":114,"fbs":true,"su":"Georgia Southern","suhit":true,"wp":55,"close":-6.0,"ats":"Appalachian State","atsn":5.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Georgia Southern","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Oklahoma State","home":"Iowa State","as_":49,"hs":51,"ark":26,"hrk":58,"fbs":true,"su":"Oklahoma State","suhit":false,"wp":76,"close":10.0,"ats":"Oklahoma State","atsn":-9.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Oklahoma State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Clemson","home":"Florida State","as_":36,"hs":24,"ark":67,"hrk":60,"fbs":true,"su":"Florida State","suhit":false,"wp":62,"close":-4.5,"ats":"Clemson","atsn":6.0,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Florida State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Washington State","home":"San Diego State","as_":20,"hs":26,"ark":89,"hrk":90,"fbs":true,"su":"San Diego State","suhit":true,"wp":57,"close":-2.5,"ats":"San Diego State","atsn":-2.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"San Diego State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Eastern Kentucky","home":"Tarleton State","as_":24,"hs":28,"ark":216,"hrk":107,"fbs":false,"su":"Tarleton State","suhit":true,"wp":98,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Tarleton State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Wofford","home":"Samford","as_":9,"hs":10,"ark":171,"hrk":202,"fbs":false,"su":"Wofford","suhit":false,"wp":66,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Wofford","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Miami","home":"North Carolina","as_":38,"hs":35,"ark":9,"hrk":61,"fbs":true,"su":"Miami","suhit":true,"wp":88,"close":13.5,"ats":"Miami","atsn":-14.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Miami","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Ohio State","home":"USC","as_":18,"hs":30,"ark":1,"hrk":27,"fbs":true,"su":"Ohio State","suhit":false,"wp":88,"close":6.5,"ats":"Ohio State","atsn":-6.5,"atshit":false,"dis":false,"upset":false,"marquee":true,"ssu":"Ohio State","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Mississippi State","home":"Texas","as_":3,"hs":31,"ark":45,"hrk":18,"fbs":true,"su":"Texas","suhit":true,"wp":84,"close":-19.5,"ats":"Mississippi State","atsn":20.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Texas","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Georgia Tech","home":"Pittsburgh","as_":11,"hs":34,"ark":106,"hrk":78,"fbs":true,"su":"Pittsburgh","suhit":true,"wp":75,"close":-9.5,"ats":"Pittsburgh","atsn":-7.5,"atshit":true,"dis":false,"upset":false,"marquee":false,"ssu":"Pittsburgh","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Missouri","home":"Arkansas","as_":34,"hs":10,"ark":21,"hrk":50,"fbs":true,"su":"Missouri","suhit":true,"wp":74,"close":10.5,"ats":"Arkansas","atsn":10.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Missouri","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Washington","home":"Nebraska","as_":17,"hs":10,"ark":28,"hrk":15,"fbs":true,"su":"Nebraska","suhit":false,"wp":69,"close":-7.5,"ats":"Washington","atsn":7.5,"atshit":true,"dis":false,"upset":false,"marquee":true,"ssu":"Nebraska","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Army","home":"Memphis","as_":22,"hs":49,"ark":65,"hrk":85,"fbs":true,"su":"Army","suhit":false,"wp":56,"close":-6.0,"ats":"Army","atsn":6.5,"atshit":false,"dis":false,"upset":true,"marquee":false,"ssu":"Army","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Lamar","home":"UT Rio Grande Valley","as_":52,"hs":23,"ark":128,"hrk":181,"fbs":false,"su":"Lamar","suhit":true,"wp":75,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Lamar","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Grambling","home":"Texas Southern","as_":20,"hs":23,"ark":222,"hrk":241,"fbs":false,"su":"Grambling","suhit":false,"wp":55,"close":null,"ats":null,"atsn":null,"atshit":null,"dis":false,"upset":false,"marquee":false,"ssu":"Grambling","ssuhit":false,"changed":false},{"day":"Sat Oct 31","away":"Texas State","home":"Boise State","as_":45,"hs":46,"ark":52,"hrk":12,"fbs":true,"su":"Boise State","suhit":true,"wp":90,"close":-10.0,"ats":"Boise State","atsn":-10.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Boise State","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Northern Illinois","home":"UNLV","as_":24,"hs":31,"ark":178,"hrk":79,"fbs":true,"su":"UNLV","suhit":true,"wp":97,"close":-21.5,"ats":"UNLV","atsn":-24.5,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"UNLV","ssuhit":true,"changed":false},{"day":"Sat Oct 31","away":"Oregon State","home":"Fresno State","as_":22,"hs":38,"ark":29,"hrk":56,"fbs":true,"su":"Oregon State","suhit":false,"wp":73,"close":6.0,"ats":"Oregon State","atsn":-6.0,"atshit":false,"dis":false,"upset":false,"marquee":false,"ssu":"Oregon State","ssuhit":false,"changed":false}];
+const sp=n=>(n>0?"+":"")+Number(n).toFixed(1);
+function row(g){
+  const aw=g.as_>g.hs;
+  const res=g.close==null?'<span class="dim">&mdash;</span>':g.atshit===true?'<span class="res-w">W</span>':g.atshit===false?'<span class="res-l">L</span>':'<span class="res-p">P</span>';
+  return `<tr class="${g.dis?"isbest":""}">
+    <td class="final"><span class="${aw?"w":"l"}">${g.away} ${g.as_}</span> <span class="rk">#${g.ark}</span><span class="at"> at </span><span class="${aw?"l":"w"}">${g.home} ${g.hs}</span> <span class="rk">#${g.hrk}</span></td>
+    <td class="pickcell">${g.suhit?'<span class="res-w">&#10003;</span>':'<span class="res-l">&#10007;</span>'} ${g.su}${g.upset?' <span class="dot up"></span>':""}</td>
+    <td class="wpc">${g.wp}%</td>
+    <td class="lines">${g.close==null?"&mdash;":sp(g.close)}</td>
+    <td class="pickcell">${g.ats?`${g.ats} ${sp(g.atsn)}`:'<span class="dim">no line</span>'}</td>
+    <td>${res}</td></tr>`;
+}
+document.getElementById("marquee").innerHTML=G.filter(g=>g.marquee).map(row).join("");
+const tests={fbs:g=>g.fbs, all:()=>true, miss:g=>!g.suhit, up:g=>g.upset};
+let f="fbs";
+function render(){
+  let day=null,h="";
+  for(const g of G.filter(tests[f])){
+    if(g.day!==day){day=g.day;h+=`<tr class="daybreak"><td colspan="6">${day}</td></tr>`;}
+    h+=row(g);
+  }
+  document.getElementById("board").innerHTML=h;
+}
+for(const k of Object.keys(tests)) document.getElementById("f-"+k).addEventListener("click",()=>{
+  f=k; for(const j of Object.keys(tests)) document.getElementById("f-"+j).setAttribute("aria-pressed",String(j===k)); render();});
+render();
+</script>

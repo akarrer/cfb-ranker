@@ -1,0 +1,245 @@
+<title>Week 8 Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root{
+    --ground:#eceeec; --surface:#ffffff; --surface-2:#f5f7f5; --rail:#e2e6e3;
+    --ink:#111614; --muted:#586460; --faint:#8a948f;
+    --hair:#dde2df; --hair-hard:#c8d0cb;
+    --turf:#1f5d43; --turf-soft:#e3efe8; --turf-line:#b9d8c8;
+    --chalk:#9a6b12; --chalk-soft:#f6eeda; --chalk-line:#e6d3a6;
+    --clay:#a8432a; --clay-soft:#f7e6e0; --clay-line:#e8c7bb;
+    --shadow:0 1px 1px rgba(17,22,20,.04), 0 8px 22px rgba(17,22,20,.07);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1c2320;
+    --ink:#e8ede9; --muted:#96a39d; --faint:#6a7772;
+    --hair:#232b27; --hair-hard:#323c37;
+    --turf:#59b189; --turf-soft:#12251c; --turf-line:#1f4433;
+    --chalk:#d6a74a; --chalk-soft:#241d10; --chalk-line:#413318;
+    --clay:#dd7d5f; --clay-soft:#27150f; --clay-line:#452219;
+    --shadow:0 1px 1px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0d1210; --surface:#151b18; --surface-2:#111714; --rail:#1c2320;
+    --ink:#e8ede9; --muted:#96a39d; --faint:#6a7772;
+    --hair:#232b27; --hair-hard:#323c37;
+    --turf:#59b189; --turf-soft:#12251c; --turf-line:#1f4433;
+    --chalk:#d6a74a; --chalk-soft:#241d10; --chalk-line:#413318;
+    --clay:#dd7d5f; --clay-soft:#27150f; --clay-line:#452219;
+    --shadow:0 1px 1px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Source Sans 3",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding-block:30px 72px;padding-left:18px;padding-right:18px}
+  .num{font-variant-numeric:tabular-nums}
+  h1,h2,h3,.cond{font-family:"Barlow Condensed","Source Sans 3",sans-serif;font-weight:700;letter-spacing:.01em}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--turf);font-weight:700;margin:0 0 6px;
+    font-family:"Source Sans 3",sans-serif}
+  h1{font-size:clamp(34px,6vw,52px);line-height:.98;margin:0;text-transform:uppercase}
+  .sub{margin:12px 0 0;color:var(--muted);max-width:64ch}
+  .sub b{color:var(--ink)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  .stat{flex:1 1 130px;background:var(--surface);border:1px solid var(--hair);border-radius:4px;padding:11px 13px}
+  .stat .k{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .stat .v{font-family:"Barlow Condensed",sans-serif;font-size:29px;line-height:1.08;margin-top:1px;font-variant-numeric:tabular-nums}
+  .stat.play .v{color:var(--turf)} .stat.fade .v{color:var(--clay)} .stat.up .v{color:var(--chalk)}
+
+  h2{font-size:23px;text-transform:uppercase;margin:38px 0 3px;letter-spacing:.02em}
+  .lede{color:var(--muted);margin:0 0 16px;max-width:66ch;font-size:14.5px}
+
+  .bets{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+  .bet{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--turf);border-radius:3px;
+    padding:12px 14px;box-shadow:var(--shadow)}
+  .bet .pick{font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .bet .vs{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .bet .why{font-size:12.5px;color:var(--faint);margin-top:7px;border-top:1px dashed var(--hair);padding-top:6px;font-variant-numeric:tabular-nums}
+
+  .controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px}
+  .controls button{font:600 12.5px/1 "Source Sans 3",sans-serif;color:var(--muted);background:var(--surface);
+    border:1px solid var(--hair-hard);border-radius:3px;padding:7px 11px;cursor:pointer}
+  .controls button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .controls button:focus-visible{outline:2px solid var(--turf);outline-offset:2px}
+
+  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--hair);border-radius:4px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:760px}
+  thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:700 10.5px/1.5 "Source Sans 3",sans-serif;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--faint);padding:9px 10px;border-bottom:1px solid var(--hair-hard);white-space:nowrap}
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:middle;font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:none}
+  tr.daybreak td{background:var(--rail);font:700 11px/1.4 "Source Sans 3",sans-serif;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted);padding:6px 10px}
+  .game{font-weight:600;white-space:nowrap}
+  .game .at{color:var(--faint);font-weight:400;margin:0 5px}
+  .rk{color:var(--faint);font-size:11.5px;font-weight:400}
+  .t-time{color:var(--faint);font-size:12px;white-space:nowrap}
+  .lines{white-space:nowrap;color:var(--muted);font-size:13.5px}
+  .lines b{color:var(--ink);font-weight:600}
+  .pickcell{white-space:nowrap;font-weight:600}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--faint)}
+  .dot.up{background:var(--chalk)}
+  .badge{display:inline-block;font:700 10.5px/1 "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;
+    padding:4px 7px;border-radius:2px;border:1px solid;white-space:nowrap}
+  .b-play{color:var(--turf);background:var(--turf-soft);border-color:var(--turf-line)}
+  .b-fade{color:var(--clay);background:var(--clay-soft);border-color:var(--clay-line)}
+  .b-pass{color:var(--muted);background:var(--surface-2);border-color:var(--hair-hard)}
+  .b-noline{color:var(--faint);background:transparent;border-color:var(--hair)}
+  tr.isbest td{background:var(--turf-soft)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;font-size:13px;color:var(--muted)}
+  .legend span b{color:var(--ink)}
+  .note{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--chalk);border-radius:3px;
+    padding:14px 16px;margin:26px 0 0;color:var(--muted);box-shadow:var(--shadow)}
+  .note b{color:var(--ink)}
+  footer{margin-top:24px;color:var(--faint);font-size:12.5px;line-height:1.65}
+  @media (max-width:520px){ .stat{flex-basis:calc(50% - 5px)} }
+
+  .b-blowout{color:var(--chalk);background:var(--chalk-soft);border-color:var(--chalk-line)}
+  .marquee{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;margin-bottom:6px}
+  .mq{background:var(--surface);border:1px solid var(--hair);border-radius:3px;padding:12px 14px;box-shadow:var(--shadow)}
+  .mq .m{font-family:"Barlow Condensed",sans-serif;font-size:19px;line-height:1.15}
+  .mq .m .rk{font-size:12px;color:var(--faint);font-weight:400}
+  .mq .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:7px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mq .row b{color:var(--ink)}
+  .mq .lean{margin-top:8px;padding-top:7px;border-top:1px dashed var(--hair);font-size:13.5px;font-weight:700}
+  .top10{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+  .top10 span{background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:5px 11px;font-size:13px;font-variant-numeric:tabular-nums}
+  .top10 b{font-family:"Barlow Condensed",sans-serif;font-size:15px;margin-right:5px;color:var(--turf)}
+
+  .wpbar{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--hair);vertical-align:middle;margin-right:7px;overflow:hidden}
+  .wpbar i{display:block;height:100%;background:var(--turf);border-radius:3px}
+  .wpc{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  .mq .wpline{font-size:13px;color:var(--muted);margin-top:6px}
+  .calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .calls .card{background:var(--surface);border:1px solid var(--hair);border-radius:4px;padding:12px 14px;box-shadow:var(--shadow)}
+  .calls h3{font-family:"Barlow Condensed",sans-serif;font-size:18px;text-transform:uppercase;margin:0 0 6px;letter-spacing:.02em}
+  .calls ul{margin:0;padding-left:0;list-style:none}
+  .calls li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--hair);font-size:14px;font-variant-numeric:tabular-nums}
+  .calls li:first-child{border-top:none}
+  .calls li span:last-child{color:var(--muted);white-space:nowrap}
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">cfb ranker &middot; predictions</p>
+    <h1>Week 8 card</h1>
+    <p class="sub">The 45 Week&nbsp;8 games that hadn't kicked off as of Saturday afternoon, Oct&nbsp;24, from rankings re-run
+      today with <b>EA's updated rosters</b> (Oct&nbsp;24) and every result so far (talent .55 / schedule .35). The 24 games already
+      final and 42 underway are left off &mdash; a pick made after kickoff isn't a pick. <b>Picking winners comes first</b>; against the spread the model is break-even, so spread disagreements are
+      shown as information, not bets.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Top 10 going in</h2>
+  <div class="top10" id="top10"></div>
+
+  <h2>The games that matter</h2>
+  <p class="lede">Every matchup of two top-30 teams. <b>Win&nbsp;%</b> is the model's chance the pick wins outright &mdash;
+    checked over the full season replay, every range lands within about five points; picks it called 90%+ won 95%.</p>
+  <div class="marquee" id="marquee"></div>
+
+  <h2>Straight-up calls</h2>
+  <p class="lede"><b>When the model and the market disagree on the winner, back the market.</b> These picks are 18&ndash;33 on
+    the cards and 33&ndash;69 in the season replay &mdash; and they lose at every confidence level, even when the model says 65%+.
+    They're listed so you can see where the ratings differ, not as upset predictions.</p>
+  <div class="calls">
+    <div class="card"><h3>Model disagrees with the market</h3><ul id="upsets"></ul></div>
+    <div class="card"><h3>Toss-ups (under 60%)</h3><ul id="tossups"></ul></div>
+  </div>
+
+  <h2>Biggest disagreements with the market</h2>
+  <p class="lede">The five FBS games where the model's line is furthest from DraftKings. <b>These are not bets.</b> Over the
+    season replay, the model's spread picks went 327&ndash;296 against closing lines, and big disagreements did no better than
+    small ones. They're here because they're the games where the ratings see something the market doesn't &mdash; usually
+    because the market knows something the ratings don't.</p>
+  <div class="bets" id="bets"></div>
+
+  <h2>The full board</h2>
+  <div class="controls">
+    <button id="f-fbs" aria-pressed="true">FBS games</button>
+    <button id="f-all" aria-pressed="false">All games</button>
+    <button id="f-line" aria-pressed="false">With a spread</button>
+    <button id="f-up" aria-pressed="false">Disagrees with market</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Kickoff</th><th>Game</th><th>Pick</th><th>Win %</th><th>Model</th><th>DraftKings</th><th>ATS lean</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><span class="badge b-play">Lean</span> &nbsp;model differs from DraftKings by 2+ points</span>
+    <span><span class="badge b-pass">Pass</span> &nbsp;within 2 points of DraftKings</span>
+    <span><span class="dot up"></span> model picks the market underdog to win (the favorite usually does)</span>
+  </div>
+
+  <div class="note" id="note"></div>
+  <footer>Ratings: cfb_ranker, re-run Oct&nbsp;24 (talent .55 / schedule .35 / experience .10; 889 results applied, including
+    Week&nbsp;8 games through Friday; EA roster ratings refreshed Oct&nbsp;24 &mdash; 2,032 player ratings changed since Sept&nbsp;19). Win % assumes a 14-point
+    standard deviation around the model's margin. Lines: DraftKings via ESPN, captured Oct&nbsp;24; 41 of 45 games
+    posted. Kickoffs in US Eastern. A model's output, not betting advice.</footer>
+</div>
+<script>
+const G=[{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"BYU","home":"UCF","ark":8,"hrk":61,"fbs":true,"model":18.0,"su":"BYU","su_by":17.9,"wp":90,"dk":7.5,"ou":43.5,"edge":10.5,"ats":"BYU","ats_num":-7.5,"tier":"play","upset":false,"marquee":false,"lean":true},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Michigan State","home":"UCLA","ark":52,"hrk":2,"fbs":true,"model":-29.0,"su":"UCLA","su_by":29.2,"wp":98,"dk":-16.5,"ou":43.5,"edge":-12.5,"ats":"UCLA","ats_num":-16.5,"tier":"play","upset":false,"marquee":false,"lean":true},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Tennessee","home":"South Carolina","ark":7,"hrk":30,"fbs":true,"model":6.5,"su":"Tennessee","su_by":6.5,"wp":68,"dk":-2.5,"ou":50.5,"edge":9.0,"ats":"Tennessee","ats_num":2.5,"tier":"play","upset":true,"marquee":true,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Texas A&M","home":"Alabama","ark":38,"hrk":22,"fbs":true,"model":-11.0,"su":"Alabama","su_by":10.8,"wp":78,"dk":-13.5,"ou":49.5,"edge":2.5,"ats":"Texas A&M","ats_num":13.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Iowa","home":"Minnesota","ark":11,"hrk":35,"fbs":true,"model":7.0,"su":"Iowa","su_by":7.0,"wp":69,"dk":7.5,"ou":40.5,"edge":-0.5,"ats":"Minnesota","ats_num":7.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Oklahoma","home":"Mississippi State","ark":32,"hrk":36,"fbs":true,"model":0.0,"su":"Mississippi State","su_by":0.1,"wp":50,"dk":1.5,"ou":49.5,"edge":-1.5,"ats":"Mississippi State","ats_num":1.5,"tier":"pass","upset":true,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Boston College","home":"Georgia Tech","ark":67,"hrk":85,"fbs":true,"model":1.0,"su":"Boston College","su_by":1.1,"wp":53,"dk":-6.5,"ou":50.5,"edge":7.5,"ats":"Boston College","ats_num":6.5,"tier":"play","upset":true,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"North Texas","home":"Navy","ark":68,"hrk":106,"fbs":true,"model":6.5,"su":"North Texas","su_by":6.3,"wp":67,"dk":3.0,"ou":60.5,"edge":3.5,"ats":"North Texas","ats_num":-3.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Hawaii","home":"Northern Illinois","ark":133,"hrk":147,"fbs":true,"model":2.0,"su":"Hawaii","su_by":1.9,"wp":55,"dk":3.0,"ou":48.5,"edge":-1.0,"ats":"Northern Illinois","ats_num":3.0,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Sacramento State","home":"Ball State","ark":169,"hrk":127,"fbs":true,"model":-13.5,"su":"Ball State","su_by":13.7,"wp":84,"dk":-14.5,"ou":51.5,"edge":1.0,"ats":"Sacramento State","ats_num":14.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Bowling Green","home":"Buffalo","ark":130,"hrk":101,"fbs":true,"model":-10.0,"su":"Buffalo","su_by":10.0,"wp":76,"dk":null,"ou":null,"edge":null,"ats":null,"ats_num":null,"tier":"noline","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Georgetown","home":"William & Mary","ark":242,"hrk":260,"fbs":false,"model":2.5,"su":"Georgetown","su_by":2.6,"wp":57,"dk":null,"ou":null,"edge":null,"ats":null,"ats_num":null,"tier":"noline","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Lehigh","home":"Villanova","ark":193,"hrk":198,"fbs":false,"model":-1.5,"su":"Villanova","su_by":1.6,"wp":55,"dk":null,"ou":null,"edge":null,"ats":null,"ats_num":null,"tier":"noline","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:30 pm ET","away":"Charleston Southern","home":"Tennessee State","ark":187,"hrk":219,"fbs":false,"model":4.0,"su":"Charleston Southern","su_by":3.9,"wp":61,"dk":null,"ou":null,"edge":null,"ats":null,"ats_num":null,"tier":"noline","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"3:45 pm ET","away":"Kansas State","home":"Arizona State","ark":48,"hrk":77,"fbs":true,"model":4.0,"su":"Kansas State","su_by":4.0,"wp":61,"dk":1.5,"ou":51.5,"edge":2.5,"ats":"Kansas State","ats_num":-1.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"4:00 pm ET","away":"Eastern Michigan","home":"Ohio","ark":114,"hrk":75,"fbs":true,"model":-11.0,"su":"Ohio","su_by":10.9,"wp":78,"dk":-11.5,"ou":48.5,"edge":0.5,"ats":"Eastern Michigan","ats_num":11.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"4:00 pm ET","away":"UL Monroe","home":"Troy","ark":170,"hrk":122,"fbs":true,"model":-15.0,"su":"Troy","su_by":14.8,"wp":85,"dk":-13.5,"ou":50.5,"edge":-1.5,"ats":"Troy","ats_num":-13.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"4:00 pm ET","away":"UT Martin","home":"Western Illinois","ark":163,"hrk":201,"fbs":false,"model":6.0,"su":"UT Martin","su_by":6.0,"wp":67,"dk":-1.5,"ou":51.5,"edge":7.5,"ats":"UT Martin","ats_num":1.5,"tier":"play","upset":true,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"4:00 pm ET","away":"Houston Christian","home":"Lamar","ark":151,"hrk":142,"fbs":false,"model":-4.5,"su":"Lamar","su_by":4.4,"wp":62,"dk":-14.0,"ou":46.5,"edge":9.5,"ats":"Houston Christian","ats_num":14.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"San Jose State","home":"Nevada","ark":108,"hrk":120,"fbs":true,"model":0.0,"su":"Nevada","su_by":0.0,"wp":50,"dk":-5.5,"ou":46.5,"edge":5.5,"ats":"San Jose State","ats_num":5.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"Louisiana","home":"Southern Miss","ark":74,"hrk":165,"fbs":true,"model":20.5,"su":"Louisiana","su_by":20.6,"wp":93,"dk":10.0,"ou":52.5,"edge":10.5,"ats":"Louisiana","ats_num":-10.0,"tier":"play","upset":false,"marquee":false,"lean":true},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"Old Dominion","home":"Louisiana Tech","ark":143,"hrk":84,"fbs":true,"model":-20.0,"su":"Louisiana Tech","su_by":20.1,"wp":92,"dk":-13.5,"ou":43.5,"edge":-6.5,"ats":"Louisiana Tech","ats_num":-13.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"Utah Tech","home":"Cal Poly","ark":232,"hrk":190,"fbs":false,"model":-11.0,"su":"Cal Poly","su_by":10.9,"wp":78,"dk":-15.5,"ou":54.5,"edge":4.5,"ats":"Utah Tech","ats_num":15.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"Southern Utah","home":"Idaho","ark":140,"hrk":144,"fbs":false,"model":-1.0,"su":"Idaho","su_by":1.0,"wp":53,"dk":-3.0,"ou":67.5,"edge":2.0,"ats":"Southern Utah","ats_num":3.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"UT Rio Grande Valley","home":"Central Arkansas","ark":188,"hrk":209,"fbs":false,"model":2.0,"su":"UT Rio Grande Valley","su_by":2.0,"wp":56,"dk":-2.5,"ou":48.5,"edge":4.5,"ats":"UT Rio Grande Valley","ats_num":2.5,"tier":"play","upset":true,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"5:00 pm ET","away":"McNeese","home":"Incarnate Word","ark":192,"hrk":134,"fbs":false,"model":-15.0,"su":"Incarnate Word","su_by":15.1,"wp":86,"dk":-14.0,"ou":55.5,"edge":-1.0,"ats":"Incarnate Word","ats_num":-14.0,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"6:00 pm ET","away":"Boise State","home":"Washington State","ark":15,"hrk":91,"fbs":true,"model":22.0,"su":"Boise State","su_by":21.8,"wp":94,"dk":14.5,"ou":51.5,"edge":7.5,"ats":"Boise State","ats_num":-14.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"6:00 pm ET","away":"Portland State","home":"Idaho State","ark":159,"hrk":182,"fbs":false,"model":2.5,"su":"Portland State","su_by":2.6,"wp":57,"dk":-14.0,"ou":62.5,"edge":16.5,"ats":"Portland State","ats_num":14.0,"tier":"play","upset":true,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"6:00 pm ET","away":"SE Louisiana","home":"Stephen F. Austin","ark":155,"hrk":113,"fbs":false,"model":-15.0,"su":"Stephen F. Austin","su_by":15.2,"wp":86,"dk":-17.5,"ou":53.5,"edge":2.5,"ats":"SE Louisiana","ats_num":17.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"6:30 pm ET","away":"San Diego State","home":"Colorado State","ark":63,"hrk":117,"fbs":true,"model":8.5,"su":"San Diego State","su_by":8.4,"wp":73,"dk":1.5,"ou":59.5,"edge":7.0,"ats":"San Diego State","ats_num":-1.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Colorado","home":"Oklahoma State","ark":60,"hrk":34,"fbs":true,"model":-13.0,"su":"Oklahoma State","su_by":13.1,"wp":83,"dk":-13.5,"ou":54.5,"edge":0.5,"ats":"Colorado","ats_num":13.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Virginia Tech","home":"Clemson","ark":53,"hrk":46,"fbs":true,"model":-4.5,"su":"Clemson","su_by":4.3,"wp":62,"dk":-3.0,"ou":50.5,"edge":-1.5,"ats":"Clemson","ats_num":-3.0,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Georgia State","home":"Arkansas State","ark":102,"hrk":124,"fbs":true,"model":2.5,"su":"Georgia State","su_by":2.4,"wp":57,"dk":2.5,"ou":58.5,"edge":0.0,"ats":"Arkansas State","ats_num":2.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Austin Peay","home":"North Alabama","ark":132,"hrk":184,"fbs":false,"model":10.0,"su":"Austin Peay","su_by":9.9,"wp":76,"dk":9.5,"ou":48.5,"edge":0.5,"ats":"Austin Peay","ats_num":-9.5,"tier":"pass","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Northern Colorado","home":"UC Davis","ark":177,"hrk":160,"fbs":false,"model":-5.0,"su":"UC Davis","su_by":5.2,"wp":64,"dk":-9.5,"ou":58.5,"edge":4.5,"ats":"Northern Colorado","ats_num":9.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:00 pm ET","away":"Prairie View A&M","home":"East Texas A&M","ark":238,"hrk":200,"fbs":false,"model":-11.0,"su":"East Texas A&M","su_by":11.0,"wp":78,"dk":-3.0,"ou":49.5,"edge":-8.0,"ats":"East Texas A&M","ats_num":-3.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"Ole Miss","home":"Texas","ark":4,"hrk":31,"fbs":true,"model":9.0,"su":"Ole Miss","su_by":9.1,"wp":74,"dk":-3.0,"ou":54.5,"edge":12.0,"ats":"Ole Miss","ats_num":3.0,"tier":"play","upset":true,"marquee":false,"lean":true},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"Vanderbilt","home":"Kentucky","ark":88,"hrk":9,"fbs":true,"model":-28.5,"su":"Kentucky","su_by":28.3,"wp":98,"dk":-10.5,"ou":50.5,"edge":-18.0,"ats":"Kentucky","ats_num":-10.5,"tier":"play","upset":false,"marquee":false,"lean":true},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"USC","home":"Wisconsin","ark":19,"hrk":16,"fbs":true,"model":-3.0,"su":"Wisconsin","su_by":3.1,"wp":59,"dk":2.5,"ou":50.5,"edge":-5.5,"ats":"Wisconsin","ats_num":2.5,"tier":"play","upset":true,"marquee":true,"lean":false},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"Iowa State","home":"Arizona","ark":51,"hrk":23,"fbs":true,"model":-15.0,"su":"Arizona","su_by":15.1,"wp":86,"dk":-12.5,"ou":51.5,"edge":-2.5,"ats":"Arizona","ats_num":-12.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"Syracuse","home":"North Carolina","ark":99,"hrk":39,"fbs":true,"model":-18.5,"su":"North Carolina","su_by":18.7,"wp":91,"dk":-9.5,"ou":50.5,"edge":-9.0,"ats":"North Carolina","ats_num":-9.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"7:30 pm ET","away":"Utah State","home":"Texas State","ark":70,"hrk":56,"fbs":true,"model":-5.0,"su":"Texas State","su_by":5.0,"wp":64,"dk":-14.0,"ou":60.5,"edge":9.0,"ats":"Utah State","ats_num":14.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"8:00 pm ET","away":"UTSA","home":"Tulane","ark":50,"hrk":86,"fbs":true,"model":6.0,"su":"UTSA","su_by":5.8,"wp":66,"dk":3.0,"ou":51.5,"edge":3.0,"ats":"UTSA","ats_num":-3.0,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"10:00 pm ET","away":"North Dakota State","home":"New Mexico","ark":66,"hrk":49,"fbs":true,"model":-6.5,"su":"New Mexico","su_by":6.7,"wp":68,"dk":-4.5,"ou":39.5,"edge":-2.0,"ats":"New Mexico","ats_num":-4.5,"tier":"play","upset":false,"marquee":false,"lean":false},{"day":"Sat Oct 24","clock":"10:15 pm ET","away":"Houston","home":"Utah","ark":24,"hrk":20,"fbs":true,"model":-4.0,"su":"Utah","su_by":4.2,"wp":62,"dk":-6.5,"ou":57.5,"edge":2.5,"ats":"Houston","ats_num":6.5,"tier":"play","upset":false,"marquee":true,"lean":false}], C={"all": 45, "fbs": 31, "line": 41, "upsets": 8, "tossups": 6, "locks": 7}, TOP=[[1, "Ohio State", 99.96], [2, "UCLA", 96.54], [3, "Indiana", 91.71], [4, "Ole Miss", 90.97], [5, "Northwestern", 89.12], [6, "Oregon", 88.93], [7, "Tennessee", 88.69], [8, "BYU", 87.91], [9, "Kentucky", 87.86], [10, "LSU", 87.41]];
+const sp=n=>(n>0?"+":"")+Number(n).toFixed(1);
+const TIER={play:["b-play","Lean"],pass:["b-pass","Pass"],noline:["b-noline","No line yet"]};
+const bar=p=>`<span class="wpc"><span class="wpbar"><i style="width:${p}%"></i></span>${p}%</span>`;
+document.getElementById("stats").innerHTML=[
+  ["FBS games",C.fbs,""],["Near-locks (90%+)",C.locks,"play"],["Toss-ups (<60%)",C.tossups,""],
+  ["Disagree w/ market",C.upsets,"up"],["Lines posted",`${C.line}/${C.all}`,""]
+].map(([k,v,c])=>`<div class="stat ${c}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+document.getElementById("top10").innerHTML=TOP.map(([r,t,v])=>`<span><b>${r}</b>${t} <span style="opacity:.6">${v.toFixed(1)}</span></span>`).join("");
+
+document.getElementById("marquee").innerHTML=G.filter(g=>g.marquee).map(g=>`
+  <div class="mq">
+    <div class="m">${g.away} <span class="rk">#${g.ark}</span> at ${g.home} <span class="rk">#${g.hrk}</span></div>
+    <div class="lean" style="border-top:none;padding-top:0;margin-top:6px">${g.su} by ${g.su_by.toFixed(1)}${g.upset?' <span class="dot up" style="margin-left:4px"></span>':""}</div>
+    <div class="wpline">${bar(g.wp)}</div>
+    <div class="row"><span>DraftKings</span><b>${g.dk===null?"no line yet":(g.dk<0?g.home+" "+sp(g.dk):g.away+" "+sp(-g.dk))}</b></div>
+    ${g.dk!==null?`<div class="row"><span>ATS lean</span><b>${g.ats} ${sp(g.ats_num)} <span class="badge ${TIER[g.tier][0]}">${TIER[g.tier][1]}</span></b></div>`:""}
+  </div>`).join("");
+
+const li=g=>`<li><span><b>${g.su}</b> over ${g.su===g.home?g.away:g.home}</span><span>${g.wp}%${g.dk!==null?` &middot; DK ${sp(g.dk)}`:""}</span></li>`;
+document.getElementById("upsets").innerHTML=G.filter(g=>g.upset).sort((a,b)=>b.wp-a.wp).map(li).join("");
+document.getElementById("tossups").innerHTML=G.filter(g=>g.fbs&&g.wp<60).sort((a,b)=>a.wp-b.wp).map(li).join("");
+
+document.getElementById("bets").innerHTML=G.filter(g=>g.lean).sort((a,b)=>Math.abs(b.edge)-Math.abs(a.edge)).map(g=>`
+  <div class="bet">
+    <div class="pick">${g.ats} ${sp(g.ats_num)}</div>
+    <div class="vs">${g.away} at ${g.home} &middot; ${g.day}</div>
+    <div class="why">model ${g.home} ${sp(g.model)} &nbsp;vs&nbsp; DK ${sp(g.dk)} &nbsp;&middot;&nbsp; ${Math.abs(g.edge).toFixed(1)} pt edge</div>
+  </div>`).join("");
+
+let filter="fbs";
+const tests={fbs:g=>g.fbs, all:()=>true, line:g=>g.dk!==null, up:g=>g.upset};
+function render(){
+  let day=null,h="";
+  for(const g of G.filter(tests[filter])){
+    if(g.day!==day){day=g.day;h+=`<tr class="daybreak"><td colspan="7">${day}</td></tr>`;}
+    const [cls,label]=TIER[g.tier];
+    h+=`<tr class="${g.lean?"isbest":""}">
+      <td class="t-time">${g.clock}</td>
+      <td class="game">${g.away} <span class="rk">#${g.ark}</span><span class="at">at</span>${g.home} <span class="rk">#${g.hrk}</span></td>
+      <td class="pickcell">${g.upset?'<span class="dot up"></span>':'<span class="dot"></span>'}${g.su} <span class="rk">by ${g.su_by.toFixed(1)}</span></td>
+      <td>${bar(g.wp)}</td>
+      <td class="lines"><b>${sp(g.model)}</b></td>
+      <td class="lines">${g.dk===null?"&mdash;":sp(g.dk)+(g.ou?` <span style="opacity:.7">o/u ${g.ou}</span>`:"")}</td>
+      <td class="pickcell">${g.ats?`${g.ats} ${sp(g.ats_num)} `:""}<span class="badge ${cls}">${label}</span></td>
+    </tr>`;
+  }
+  document.getElementById("board").innerHTML=h;
+}
+for(const k of Object.keys(tests)) document.getElementById("f-"+k).addEventListener("click",()=>{
+  filter=k; for(const j of Object.keys(tests)) document.getElementById("f-"+j).setAttribute("aria-pressed",String(j===k)); render();});
+render();
+
+document.getElementById("note").innerHTML=`<b>Where to look.</b> The model's three biggest straight-up disagreements are
+  all in marquee games: <b>Ole&nbsp;Miss at Texas</b> (model Ole&nbsp;Miss by 9, 74%; Texas favored by 3), <b>Tennessee at
+  South Carolina</b> (model Tennessee by 6.5; South Carolina favored by 2.5) and <b>USC at Wisconsin</b> (model Wisconsin by 3; USC
+  favored by 2.5). Disagreements are 18&ndash;33 on the season, so the market's favorite is the better bet in each. <b>Oklahoma at
+  Mississippi State</b> is a true coin flip: the model has it dead even. The roster refresh moved these picks very little.`;
+</script>
