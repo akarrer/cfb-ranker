@@ -154,6 +154,9 @@ def load_results_espn(year: int, cache_dir: Path, log=print) -> list[dict]:
                 seen.add(key)
                 out.append({
                     "kickoff": (e.get("date") or "", str(e.get("id") or "")),
+                    "id": str(e.get("id") or ""),
+                    "post": stype == 3,
+                    "note": ((comp.get("notes") or [{}])[0] or {}).get("headline") or "",
                     "date": (e.get("date") or "")[:10],
                     "home": home[0], "away": away[0],
                     "home_score": home[1], "away_score": away[1],

@@ -12,10 +12,11 @@ import argparse
 import csv
 import json
 import sys
+from html import escape
 from pathlib import Path
 
 from . import calibrate as calib
-from . import cfbd, ea_cfb27, factors, fcs, grade as grademod, loaders, ranker
+from . import bowls, cfbd, ea_cfb27, factors, fcs, grade as grademod, loaders, ranker
 from .model import Team
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -231,12 +232,20 @@ def cmd_rank(args):
     games, returning = _apply_optional_inputs(teams)
     weights = _load_weights()
     results = None if args.no_results else _load_results([t.name for t in teams])
+    skipped = []
+    if results:
+        fbs = {t.name for t in teams if t.division == "FBS"}
+        limit = {**ranker.DEFAULT_WEIGHTS, **weights}["bowl_missing_max"]
+        out = bowls.short_handed(results, fbs, limit, RAW)
+        skipped = [dict(away=g["away"], home=g["home"], limit=limit, **{"missing_" + s: n for s, n in out[g["id"]].items()})
+                   for g in results if g["id"] in out]
+        results = [g for g in results if g["id"] not in out]
     ranked = ranker.rank(teams, weights, games=games, returning=returning,
                          week=args.week, results=results)
     _print_table(ranked, args.top)
     path = _write_csv(ranked)
     # remember the week so `export` can show the weights in effect for it
-    (OUTPUT / "rank_meta.json").write_text(json.dumps({"week": args.week}), encoding="utf-8")
+    (OUTPUT / "rank_meta.json").write_text(json.dumps({"week": args.week, "skipped_bowls": skipped}), encoding="utf-8")
     print(f"\n[rank] full table -> {path}")
 
 
@@ -269,11 +278,18 @@ def cmd_export(args):
     csv_text = rankings.read_text(encoding="utf-8").strip()
     w = {**ranker.DEFAULT_WEIGHTS, **_load_weights()}
     meta = OUTPUT / "rank_meta.json"
-    week = json.loads(meta.read_text(encoding="utf-8"))["week"] if meta.exists() else 0
+    info = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+    week, skipped = info.get("week", 0), info.get("skipped_bowls") or []
+    note = ""
+    if skipped:
+        games = "; ".join(" vs. ".join(f"{g[s]} ({g['missing_' + s]})" for s in ("away", "home")) for g in skipped)
+        note = (f"<b>Bowls not counted.</b> A bowl outside the playoff is left out when either team is missing "
+                f"{skipped[0]['limit']} or more regulars. Left out so far, with regulars missing: {escape(games)}.<br>")
     shift = ranker.talent_shift(week, w)
     w["cfb27_talent"] -= shift
     w["sos"] += shift
     html = (template.replace("__RANKINGS_CSV__", csv_text)
+            .replace("__SKIPPED_BOWLS__", note)
             .replace("__W_TALENT__", f'{w["cfb27_talent"]:.2f}')
             .replace("__W_SOS__", f'{w["sos"]:.2f}')
             .replace("__W_EXP__", f'{w["experience"]:.2f}'))

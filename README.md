@@ -68,6 +68,16 @@ Each team gets four normalized (0–100) factor scores, combined by adjustable w
 **Weights auto-normalize over the factors that actually have data**, so the model always
 runs — it just gets sharper as you add inputs.
 
+### Short-handed bowls — left out
+
+Opt-outs and the transfer portal mean some teams play their bowl without much of the roster
+that earned their rating. A bowl outside the playoff is skipped for **both** teams when either
+one is missing `bowl_missing_max` (10) or more regulars. A regular recorded a stat in at least
+65% of the team's earlier games and in one of its last two; he is missing if he has no stat in
+the bowl. Offensive linemen rarely appear in box scores, so they are not counted. Set the
+weight to 0 to count every bowl. See `cfb_ranker/bowls.py`; test it offline with
+`python tests/test_bowls_offline.py`.
+
 ### Experience — real playing time, blended
 
 The most experienced team is the one whose players have logged the most snaps and starts.

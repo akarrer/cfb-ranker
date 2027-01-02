@@ -245,6 +245,8 @@ def build(now=None) -> dict:
     # ---- rankings
     D["top"] = [dict(r=i, t=t, c=model.conf[t], v=round(cur[t], 1), pre=rk_pre[t]) for t, i in rk_now.items() if i <= 25]
     mv = sorted(rk_now, key=lambda t: rk_now[t] - rk_pre[t])
+    D["short"] = [dict(a=g["away"], h=g["home"], an=g["short"]["away"], hn=g["short"]["home"]) for g in graded if g.get("short")]
+    D["short_max"] = model.weights["bowl_missing_max"]
     D["up"] = [dict(t=t, a=rk_pre[t], b=rk_now[t]) for t in mv[:6]]
     D["down"] = [dict(t=t, a=rk_pre[t], b=rk_now[t]) for t in mv[::-1][:6]]
 

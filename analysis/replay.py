@@ -6,7 +6,7 @@ import io
 import math
 from datetime import datetime, timedelta
 
-from cfb_ranker import cli, loaders, ranker, results as resmod
+from cfb_ranker import bowls, cli, loaders, ranker, results as resmod
 
 from .data import eastern
 
@@ -73,16 +73,22 @@ def replay(games: list[dict], model: Model):
     """Returns (graded games, upcoming games, {slate: ratings before it}, ratings now)."""
     resolve(games, model.names)
     finals = [g for g in games if g["state"] == "post" and g["home_score"] is not None and g["away_score"] is not None]
+    # every game is still predicted and graded; short-handed bowls just don't move the ratings
+    fbs = {t for t, d in model.div.items() if d == "FBS"}
+    short = bowls.short_handed(finals, fbs, model.weights["bowl_missing_max"], cli.RAW)
+    for g in finals:
+        g["short"] = short.get(g["id"])
+    counted = [g for g in finals if not g["short"]]
     slates: dict[str, list] = {}
     for g in games:
         g["slate"] = slate_of(g)
         slates.setdefault(g["slate"], []).append(g)
     before, graded, upcoming = {}, [], []
     wk = lambda s: 15 if s[0] == "P" else int(s[1:])
-    now = model.rate(finals, 15)
+    now = model.rate(counted, 15)
     for s in sorted(slates, key=lambda s: min(g["date"] for g in slates[s])):
         start = min(g["date"] for g in slates[s])
-        prior = [g for g in finals if g["date"] < start]
+        prior = [g for g in counted if g["date"] < start]
         r = before[s] = model.rate(prior, wk(s))
         for g in slates[s]:
             m = predict(g, r)

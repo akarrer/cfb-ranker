@@ -53,6 +53,8 @@ DEFAULT_WEIGHTS = {
     "results_wl_k": 0.0,
     "results_sigma": 14.0,
     "results_loss_mult": 1.0,   # >1 = the loser pays more than the winner gains
+    # skip a non-playoff bowl when either team is missing this many regulars (0 = count every bowl)
+    "bowl_missing_max": 10,
     # experience blend (snaps + starts + returning production + class-year fallback)
     "exp_snaps_w": 0.35,
     "exp_starts_w": 0.20,

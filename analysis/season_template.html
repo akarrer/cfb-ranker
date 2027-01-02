@@ -115,7 +115,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hair-2);color
   <section class="panel"><h3>Did any simple bet work?</h3><p class="lede" style="margin:4px 0 8px">Record against the closing number, all FBS games.</p><div class="scroll"><table id="mkt"></table></div></section>
 </div>
 
-<h2>Where teams stand</h2><p class="lede">FBS ratings with every result so far, next to where the model had them in preseason.</p>
+<h2>Where teams stand</h2><p class="lede" id="stand"></p>
 <div class="two">
   <section class="panel"><h3>Top 25</h3><table id="top"></table></section>
   <div><section class="panel"><h3>Biggest climbers</h3><table id="up"></table></section>
@@ -152,6 +152,7 @@ const card=(g,done)=>{const live=g.live,sc=done||live,aw=g.as_>g.hs;return `<div
 $("freshl").textContent=D.fresh.length?`${D.fresh.length} game${D.fresh.length>1?"s":""} finished: ${D.fresh.filter(g=>g.hit).length} winner${D.fresh.filter(g=>g.hit).length===1?"":"s"} picked, ${D.fresh.filter(g=>g.ah).length} covered on our side.`:"No games finished since the last update.";
 $("fresh").innerHTML=D.fresh.map(g=>card(g,1)).join("");
 $("next").innerHTML=D.next.map(g=>card(g,0)).join("");
+$("stand").textContent="FBS ratings with results so far, next to where the model had them in preseason."+(D.short.length?` Bowls where a team was missing ${D.short_max} or more regulars don't move the ratings: ${D.short.map(g=>`${g.a} (${g.an} missing) vs. ${g.h} (${g.hn})`).join("; ")}.`:"");
 $("nextl").textContent=(D.next.length?"Picks from tonight's ratings. They lock at kickoff and count as published. ":"")+(r.logged[0]+r.logged[1]?`Published here so far: ${R(r.logged)}. `:"")+(D.tbd.length?"Still waiting on teams: "+D.tbd.map(t=>`${t.note.replace(/ Presented.*/,"").replace(" at the "," (")+(t.note.includes(" at the ")?")":"")}, ${t.day}${t.has?`, with ${t.has} in`:""}`).join("; ")+".":D.done?"The season is complete.":"");
 /* interval plot, 30-70% */
 const X=v=>Math.max(0,Math.min(100,(v-35)/30*100));
